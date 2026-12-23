@@ -17,12 +17,19 @@ body:has(.nav:not([hidden])) #app{padding-bottom:calc(104px + env(safe-area-inse
 .progress-summary{display:flex;align-items:center;gap:18px;margin-bottom:18px}.progress-summary>div:first-child{flex:1}.progress-summary .big{font-size:48px;letter-spacing:-2px}.progress-summary .track{margin-top:8px;max-width:180px}.progress-heading{font-size:15px;font-weight:750;margin-bottom:4px}.typedchart{display:block;width:100%;height:auto;overflow:visible;margin:8px 0 2px}.typedchart text{font-family:inherit;fill:var(--sub);font-size:10px}.typedchart .callout-name{font-size:10px;font-weight:700;fill:var(--ink)}.typedchart .callout-kg{font-size:12px;font-weight:800;fill:var(--ink)}.typedchart .data-point{cursor:pointer;outline:none}.typedchart .data-point:focus-visible{stroke:#202b37;stroke-width:2px}.typedlegend{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;background:#f0f2ef;border-radius:14px;padding:10px;margin-top:7px}.typedlegend>span{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink)}.markericon{width:18px;height:18px;flex:none;vertical-align:middle}.latest-list{display:grid;gap:7px;margin-top:12px}.latest-row{display:flex;align-items:center;gap:10px;background:#f0f2ef;border-radius:15px;padding:11px 12px}.latest-row .latest-label{flex:1;min-width:0;font-size:14px;font-weight:650}.latest-row .latest-value{text-align:right;white-space:nowrap;font-size:19px;font-weight:800}.latest-row small{display:block;font-size:11px;font-weight:400;color:var(--sub)}.latest-row .latest-flag{color:#9e3428}.progress-foot{font-size:11px;line-height:1.45;margin-top:10px}.pointdetail{font-size:12px;color:var(--green);min-height:20px;margin-top:6px}.chartempty{display:grid;place-items:center;text-align:center;min-height:130px;border:1px dashed var(--line);border-radius:14px;padding:16px;margin-top:10px}.progress-weight{font-variant-numeric:tabular-nums}.progress-card{padding:18px 16px}@media(max-width:360px){.typedlegend{gap:6px;padding:8px}.typedlegend>span{font-size:11px}.latest-row{padding:9px}.latest-row .latest-label{font-size:13px}}
 
 .ag-card{padding:20px 16px}.ag-card h2{margin:7px 0}.ag-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:17px 0 10px}.ag-col{min-width:0;text-align:center;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px}.ag-pct{font-size:12px;font-weight:750;color:var(--sub);font-variant-numeric:tabular-nums}.ag-barspace{height:112px;display:flex;align-items:flex-end;justify-content:center;width:100%}.ag-bar{width:76%;max-width:48px;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}.ag-bar.current{outline:2px solid #b3d8c8;outline-offset:2px}.ag-clear{background:#2c6657}.ag-flag{background:#c6b5ce}.ag-month{font-size:12px;font-weight:650;color:var(--sub)}.ag-count{font-size:10px;color:var(--sub);white-space:nowrap}.ag-empty{height:2px;width:65%;background:var(--line);border-radius:2px}.ag-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--sub);margin:12px 0}.ag-legend span{display:flex;align-items:center;gap:5px}.ag-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.ag-kpis{display:grid;grid-template-columns:1fr 1fr;gap:15px 8px;margin-top:16px;text-align:center}.ag-kpis b{display:block;font-size:20px;line-height:1.25;font-variant-numeric:tabular-nums}.ag-kpis small{display:block;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--sub);margin-top:5px}.ag-foot{margin-top:16px;font-size:11px;color:var(--sub);line-height:1.45}.ag-detail{min-height:32px;padding:7px 8px;background:#eff4f0;border-radius:10px;text-align:center;font-size:12px;color:var(--green)}.note-record{padding:14px 0;border-top:1px solid var(--line)}.note-record:first-of-type{border-top:0}.note-record p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);margin-top:8px}.note-record .note-meta{color:var(--sub);font-size:12px;margin-top:4px}.note-flag{color:#9e4b32;font-size:12px;font-weight:750;display:inline-block;margin-bottom:5px}.note-record .note-title{font-size:16px;font-weight:750}.note-record.flagged{border-left:3px solid #c6b5ce;padding-left:11px}.auto-flag{background:#f1e8f0;border-radius:12px;padding:10px 12px;margin:0 0 14px;color:#69465e;font-size:13px}
+
+.chart-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-radius:8px}
+.chart-scroll .typedchart{overflow:hidden;margin:8px 0 0}
+.chart-views{display:flex;gap:6px;margin:10px 0 2px}
+.chart-views button{flex:1;min-height:38px;font-size:12px;padding:7px 8px;border:1px solid #d8ddd8;border-radius:12px;background:#fff;color:var(--sub);font-weight:700}
+.chart-views button.active{background:var(--mint);color:var(--green);border-color:#b9d6c9}
+.chart-range{line-height:1.6}
 </style></head><body><main id="app"></main><nav class="nav" id="nav"></nav><div id="toast" hidden class="toast"></div><input type="file" id="import" accept="application/json,.json" hidden><script>
 'use strict';
 const $=s=>document.querySelector(s), key='spineJournal.v1', colors=['','#e27c73','#efa58f','#edcc92','#b3d8c8','#63ad91'], heat=['','#ffdb86','#ffb46c','#f68451','#d95238','#b82927'];
 const defaults=()=>({profile:{name:'',weight:0,phase:4,priorSessions:0,priorBest:0,priorDate:new Date().toLocaleDateString('sv-SE')},entries:{},sessions:[]});let state=defaults(),storageOK=true;try{let raw=localStorage.getItem(key);if(raw)state=JSON.parse(raw)}catch(e){storageOK=false}let page=state.profile.weight>0?'home':'settings',draft=null,work=null,bodySide='back',intensity=1,monthCursor=new Date(),weekOffset=0,timer=null,timerEnd=0,additionalIndex=Number.isInteger(state.additionalIndex)?state.additionalIndex:0;const app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=(d,opt)=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',opt||{day:'numeric',month:'short'});const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const today=()=>dateKey();const dayAdd=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};const weekStart=()=>{let d=new Date();return dayAdd(d,-(d.getDay()+6)%7+weekOffset*7)};const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d);function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;return true}catch(e){storageOK=false;return false}}function toast(s){let t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(t._id);t._id=setTimeout(()=>t.hidden=true,3000)}function saved(s){toast(save()?s:'Saved only for this open page — storage unavailable. Export a backup.')}function go(p){page=p;render();window.scrollTo(0,0)}
-const icons={home:'<path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/>',journal:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18m3-13h5m-5 5h5"/>',workout:'<path d="M2 10v4m3-7v10m3-12v14m8-14v14m3-12v10m3-7v4M8 12h8"/>',learn:'<path d="M12 5c-3-3-7-3-10-2v16c4-1 7 0 10 2 3-2 6-3 10-2V3c-3-1-7-1-10 2zm0 0v16"/>'};function nav(){let active=({entry:'journal',body:'journal',month:'journal',session:'workout',milestones:'home',settings:'home',detail:'workout',wholeBody1:'workout',wholeBody2:'workout'})[page]||page;$('#nav').innerHTML='<div class="navin">'+Object.keys(icons).map(x=>`<button class="${active===x?'active':''}" onclick="go('${x}')"><i><svg viewBox="0 0 24 24">${icons[x]}</svg></i>${x[0].toUpperCase()+x.slice(1)}</button>`).join('')+'</div>';$('#nav').hidden=['body','entry','session','wholeBody1','wholeBody2'].includes(page)}
+const icons={home:'<path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/>',journal:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18m3-13h5m-5 5h5"/>',workout:'<path d="M2 10v4m3-7v10m3-12v14m8-14v14m3-12v10m3-7v4M8 12h8"/>',learn:'<path d="M12 5c-3-3-7-3-10-2v16c4-1 7 0 10 2 3-2 6-3 10-2V3c-3-1-7-1-10 2zm0 0v16"/>'};function nav(){let active=({entry:'journal',body:'journal',month:'journal',session:'workout',milestones:'home',settings:'home',detail:'workout',wholeBody1:'workout',wholeBody2:'workout',additionalDetail:'workout'})[page]||page;$('#nav').innerHTML='<div class="navin">'+Object.keys(icons).map(x=>`<button class="${active===x?'active':''}" onclick="go('${x}')"><i><svg viewBox="0 0 24 24">${icons[x]}</svg></i>${x[0].toUpperCase()+x.slice(1)}</button>`).join('')+'</div>';$('#nav').hidden=['body','entry','session','wholeBody1','wholeBody2','additionalDetail'].includes(page)}
 function head(t,s){return `<header class="header"><h1>${t}</h1><p style="margin-top:7px">${s||''}</p></header>`}function back(p){return `<button class="back" aria-label="Back" onclick="go('${p}')">‹</button>`}function stat(a,b){return `<div class="stat"><span>${a}</span><b>${b}</b></div>`}function currentWeight(){let k=Object.keys(state.entries).filter(k=>k<=today()&&+state.entries[k].weight>0).sort().at(-1);return k?+state.entries[k].weight:state.profile.weight;}function bests(){let list=[];if(state.profile.priorBest>0)list.push({date:state.profile.priorDate,kg:+state.profile.priorBest,baseline:true});for(let s of state.sessions){let kg=Math.max(0,...s.sets.filter(x=>x.eligible&&!x.flag&&x.reps>0).map(x=>+x.kg||0));if(kg>0)list.push({date:s.date,kg})}return list.sort((a,b)=>a.date.localeCompare(b.date))}function metrics(){let a=bests(),cut=dateKey(dayAdd(new Date(),-41)),recent=a.filter(x=>x.date>=cut&&x.date<=today()),pb=a.reduce((m,x)=>x.kg>m.kg?x:m,{kg:0,date:''}),kg=Math.max(0,...recent.map(x=>x.kg)),pct=kg/(currentWeight()||1)*100,allpct=pb.kg/(currentWeight()||1)*100;return {a,pb,kg,pct,allpct,count:state.profile.priorSessions+state.sessions.filter(s=>s.type!=='Core Relief').length}}
 function calendar(month=false){let ds=[];if(month){let y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),pad=(first.getDay()+6)%7;ds=Array(pad).fill(null);for(let i=1;i<=new Date(y,m+1,0).getDate();i++)ds.push(new Date(y,m,i))}else{let start=weekStart();ds=Array.from({length:7},(_,i)=>dayAdd(start,i))}return `<div class="${month?'month':'week'}">${['M','T','W','T','F','S','S'].map(x=>`<div class="tiny" style="font-weight:700">${x}</div>`).join('')}${ds.map(d=>{if(!d)return '<div></div>';let k=dateKey(d),e=state.entries[k],ss=state.sessions.filter(x=>x.date===k),marks=(ss.length?'▥':'')+(e?.rest?' ☾':'')+(dayFlag(k)?' ⚑':'')+(e?.note?' ✎':'')+(Object.keys(e?.map||{}).length?' ●':'');return `<button class="day ${k===today()?'today':''}" onclick="openEntry('${k}')" aria-label="${k}"><b style="${e?.pain?'background:'+colors[e.pain]:''}">${d.getDate()}</b><span>${marks}</span></button>`}).join('')}</div>`}function weekCard(log=true){let st=weekStart(),en=dayAdd(st,6),n=Array.from({length:7},(_,i)=>dateKey(dayAdd(st,i))).filter(k=>state.entries[k]).length;return `<section class="card"><div class="row"><div><h3>This week</h3><p class="mini">${fmt(dateKey(st))} – ${fmt(dateKey(en),{day:'numeric',month:'short',year:'numeric'})} · ${n} of 7 days logged</p></div>${log?'<button class="btn nowrap" onclick="openEntry()">＋ Log</button>':''}</div>${calendar()}<div class="row"><button class="iconbtn" onclick="weekOffset--;render()">‹</button><button class="iconbtn" onclick="weekOffset=0;render()">Current week</button><button class="iconbtn" onclick="weekOffset++;render()">›</button></div><div class="divider"></div><div class="legend"><b>PAIN</b> worst ${colors.slice(1).map(c=>`<i class="sw" style="background:${c}"></i>`).join('')} none</div><div class="legend">▥ Workout · ☾ Rest · ⚑ Aggravation · ✎ Note · ● Body map</div></section>`}function milestoneCard(){let m=metrics(),targets=[20,45,100],next=targets.find(x=>m.allpct<x);return `<section class="card"><div class="row"><h2>Spine Resilience<br>Milestones</h2><span class="symbol">⚑</span></div><p style="margin-top:18px">Best lift · last 6 weeks</p><div class="big" style="margin:12px 0">${m.kg} <small>kg</small></div><p style="color:var(--green)">${Math.round(m.pct)}% of your body weight</p><h3 style="margin-top:16px">${targets.filter(x=>m.allpct>=x).length} milestones reached</h3><div class="miles"><div class="track"><b style="width:${Math.min(100,m.pct)}%"></b></div>${targets.map(x=>`<div class="mile" style="left:${x}%"><div class="dot ${m.allpct>=x?'on':''}">${m.allpct>=x?'✓':''}</div>${x}%</div>`).join('')}</div><p>Next milestone</p><h3>${next?next+'% of body weight':'All milestones reached'}</h3><button class="btn soft wide" style="margin-top:18px" onclick="go('milestones')">View your milestones　›</button></section>`}
 
@@ -47,7 +54,7 @@ return `<section class="card ag-card" id="aggravation-card"><div class="eyebrow"
 function noteTimestamp(s){if(typeof s.savedAt==='string'&&Number.isFinite(Date.parse(s.savedAt)))return new Date(s.savedAt);return null}
 function workoutNotes(){const notes=state.sessions.filter(s=>typeof s.note==='string'&&s.note.trim()).slice().sort((a,b)=>b.date.localeCompare(a.date)||(noteTimestamp(b)?.getTime()||0)-(noteTimestamp(a)?.getTime()||0)||state.sessions.indexOf(b)-state.sessions.indexOf(a));return `<section class="card" id="workout-notes"><div class="eyebrow">Training journal</div><h2 style="margin:7px 0 5px">Workout notes</h2><p class="mini" style="margin-bottom:12px">Notes from Rate your session · newest first</p>${notes.length?notes.map(s=>{let flag=dayFlag(s.date),t=noteTimestamp(s),time=t?t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'Time not recorded',savedDate=t?dateKey(t):null;return `<article class="note-record ${flag?'flagged':''}">${flag?'<span class="note-flag">⚑ Aggravation day</span>':''}<div class="note-title">${esc(s.type)}${[3,4].includes(s.phase)?' · Phase '+s.phase:''}</div><div class="note-meta">${fmt(s.date,{day:'numeric',month:'short',year:'numeric'})} · ${savedDate&&savedDate!==s.date?'Saved '+fmt(savedDate,{day:'numeric',month:'short',year:'numeric'})+' · ':''}${esc(time)}${s.rpe?' · RPE '+esc(s.rpe)+'/10':''}</div><p>${esc(s.note)}</p></article>`}).join(''):'<p class="empty">No workout notes yet. Add a note in Rate your session and save the workout.</p>'}</section>`}
 
-function home(){return `<header class="header"><div class="row"><div><div class="eyebrow">${esc(fmt(today(),{weekday:'long',day:'numeric',month:'long'}))}</div><p style="font-size:19px;margin-top:8px">${new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening'},</p><h1>${esc(state.profile.name)}</h1></div><button class="symbol" aria-label="Profile settings" onclick="go('settings')">⚙</button></div><div class="phase">${[1,2,3,4].map(x=>`<div><i style="opacity:${x>state.profile.phase?0.4:1}"></i>Phase ${x}</div>`).join('')}</div></header>${milestoneCard()}${weekCard()}<section class="card"><button class="exercise" onclick="go('workout')"><span class="symbol">▥</span><span class="desc"><span class="eyebrow">Phase ${state.profile.phase} · Workout</span><h3>Today's workout${state.sessions.some(s=>s.date===today())?' · logged':''}</h3></span><b class="check">${state.sessions.some(s=>s.date===today())?'✓':'›'}</b></button></section>${aggravationCard()}`}
+function home(){return `<header class="header"><div class="row"><div><div class="eyebrow">${esc(fmt(today(),{weekday:'long',day:'numeric',month:'long'}))}</div><p style="font-size:19px;margin-top:8px">${new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening'},</p><h1>${esc(state.profile.name)}</h1></div><button class="symbol" aria-label="Profile settings" onclick="go('settings')">⚙</button></div><div class="phase">${[1,2,3,4].map(x=>`<div><i style="opacity:${x>state.profile.phase?0.4:1}"></i>Phase ${x}</div>`).join('')}</div></header>${milestoneCard()}${progressByType(metrics(),true)}${weekCard()}<section class="card"><button class="exercise" onclick="go('workout')"><span class="symbol">▥</span><span class="desc"><span class="eyebrow">Phase ${state.profile.phase} · Workout</span><h3>Today's workout${state.sessions.some(s=>s.date===today())?' · logged':''}</h3></span><b class="check">${state.sessions.some(s=>s.date===today())?'✓':'›'}</b></button></section>${aggravationCard()}`}
 function bodyHistory(){let rows=Object.entries(state.entries).filter(([k,v])=>v.weight!==undefined&&v.weight!==''||v.walking!==undefined&&v.walking!==''||v.sleep!==undefined&&v.sleep!==''||(v.symptoms||[]).length).sort((a,b)=>b[0].localeCompare(a[0]));return `<section class="card"><h3>Body information</h3><p class="mini" style="margin:6px 0 10px">Latest weight: ${currentWeight()||'—'} kg · recent daily records</p>${rows.length?rows.slice(0,7).map(([k,v])=>`<button class="exercise" onclick="openEntry('${k}')"><span class="desc"><b>${fmt(k)}</b><p>${[v.weight!==''&&v.weight!=null?v.weight+' kg':'',v.walking!==''&&v.walking!=null?v.walking+' min walk':'',v.sleep!==''&&v.sleep!=null?v.sleep+' h sleep':'',...(v.symptoms||[])].filter(Boolean).map(esc).join(' · ')}</p></span>›</button>`).join(''):'<p>No daily body measurements yet.</p>'}</section>`}function journal(){let prefix=today().slice(0,7),e=Object.entries(state.entries).filter(([k])=>k.startsWith(prefix)),s=state.sessions.filter(x=>x.date.startsWith(prefix));return `<div class="row">${head('Your journal','Your week and month at a glance.')}<button class="btn nowrap" onclick="openEntry()">＋ Log today</button></div>${weekCard(false)}${bodyHistory()}<section class="card"><button class="exercise" onclick="go('month')"><span class="symbol">▦</span><span class="desc"><h3>View your month</h3><p>${fmt(today(),{month:'long',year:'numeric'})} · ${e.length} days logged</p></span>›</button>${stat('Entries logged',e.length)}${stat('Workouts logged',s.length)}${stat('Aggravation flagged',new Set([...e.filter(([,v])=>v.aggravation).map(([k])=>k),...s.filter(sessionFlag).map(x=>x.date)]).size)}${stat('Core Relief routines',e.reduce((a,[,v])=>a+(+v.relief||0),0))}</section><section class="card"><button class="exercise" onclick="go('settings')"><span class="symbol">✳</span><span class="desc"><span class="eyebrow">Spine resilience profile</span><h3>View your profile</h3></span>›</button></section>`}
 function openEntry(k=today()){if(!validDate(k)||k>today()){toast('Future dates cannot be logged.');return;}draft=JSON.parse(JSON.stringify(state.entries[k]||{pain:0,relief:0,rest:false,aggravation:false,note:'',map:{},weight:'',walking:'',sleep:'',symptoms:[]}));draft.date=k;lastBodyRegion='';go('entry')}
 function entry(){let sessions=state.sessions.filter(x=>x.date===draft.date);return `${head("Daily entry",fmt(draft.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}<div class="card"><h3>Compared to your worst, how is your back today?</h3><div class="choices">${['Worst','Bad','Manage','Good','None'].map((x,i)=>`<button class="choice ${draft.pain===i+1?'active':''}" onclick="draft.pain=${i+1};render()"><span class="circle" style="background:${colors[i+1]}"></span>${i+1}<small>${x}</small></button>`).join('')}</div><h3>Where are your symptoms today?</h3><button class="exercise" onclick="go('body')"><span class="symbol">♙</span><span class="desc"><h3>Body map</h3><p>${Object.keys(draft.map).length} marked regions · tap to edit</p></span>›</button><div class="divider"></div><h3>How many Core Relief routines?</h3><div class="choices">${[0,1,2,3,4].map(x=>`<button class="choice ${draft.relief===x?'active':''}" onclick="draft.relief=${x};render()">${x===4?'4+':x}</button>`).join('')}</div><h3>Was today a rest day?</h3><button class="pill ${draft.rest?'active':''}" style="margin:9px 0 16px" onclick="draft.rest=!draft.rest;render()">☾ Rest day ${draft.rest?'✓':''}</button><h3>Any aggravation?</h3><button class="pill ${draft.aggravation?'active':''}" style="margin:9px 0 16px" onclick="draft.aggravation=!draft.aggravation;render()">⚑ Aggravation ${draft.aggravation?'✓':''}</button>${workoutFlagOnDay(draft.date)?'<div class="auto-flag">⚑ Aggravation recorded automatically from a workout on this day.</div>':''}<div class="divider"></div><h3>Daily body information <span class="tiny">(optional)</span></h3><div class="field"><label>Body weight (kg)</label><input type="number" min="1" max="500" step="0.1" inputmode="decimal" value="${esc(draft.weight??'')}" placeholder="Not recorded" oninput="draft.weight=this.value"></div><div class="field"><label>Walking (minutes)</label><input type="number" min="0" max="1440" inputmode="numeric" value="${esc(draft.walking??'')}" placeholder="Not recorded" oninput="draft.walking=this.value"></div><div class="field"><label>Sleep (hours)</label><input type="number" min="0" max="24" step="0.1" inputmode="decimal" value="${esc(draft.sleep??'')}" placeholder="Not recorded" oninput="draft.sleep=this.value"></div><h3 style="margin-top:12px">Symptom type</h3><div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px">${['Aching','Burning','Tingling','Numbness','Electric shock','Stiffness','Weakness'].map(v=>`<button class="pill ${(draft.symptoms||[]).includes(v)?'active':''}" onclick="toggleSymptom('${v}')">${v}</button>`).join('')}</div><h3>Anything worth noting?</h3><textarea style="margin-top:8px" maxlength="1000" placeholder="Notes, symptoms, triggers…" oninput="draft.note=this.value">${esc(draft.note)}</textarea>${sessions.length?'<div class="divider"><\/div><h3>Workouts on this day</h3>'+sessions.map(s=>`<button class="exercise" onclick="showSession('${s.id}')">${esc(s.type)} · ${s.sets.length} sets　›</button>`).join(''):''}<div class="actionrow"><button class="btn ghost" onclick="go('journal')">Discard</button><button class="btn" onclick="saveEntry()">Save entry</button></div>${state.entries[draft.date]?'<button class="iconbtn warn" onclick="deleteEntry()">Delete saved entry</button>':''}</div>`}function toggleSymptom(v){draft.symptoms=draft.symptoms||[];draft.symptoms=draft.symptoms.includes(v)?draft.symptoms.filter(x=>x!==v):[...draft.symptoms,v];render()}function saveEntry(){for(let [k,min,max] of [['weight',1,500],['walking',0,1440],['sleep',0,24]]){let v=draft[k];if(v!==undefined&&v!==''&&(!Number.isFinite(+v)||+v<min||+v>max)){toast('Check '+k+' value.');return}draft[k]=v===undefined||v===''?'':+v;}if(!draft.pain){toast('Choose a pain rating first.');return}let {date,...data}=draft;state.entries[date]=data;saved('Entry saved');go('journal')}function deleteEntry(){if(confirm('Delete this daily entry?')){delete state.entries[draft.date];saved('Entry deleted');go('journal')}}
@@ -97,14 +104,305 @@ function bodyFigure(){let front=bodySide==='front',zones=front?frontZones:backZo
 function body(){let zones=bodySide==='front'?frontZones:backZones,visible=zones.filter(z=>draft.map[z.key]).length,all=Object.keys(draft.map).length,known=new Set([...frontZones,...backZones].map(z=>z.key)),old=Object.keys(draft.map).filter(k=>!known.has(k));return `<div class="row body-header">${head('Body map','Select intensity, then tap a region.')}<button class="btn soft" onclick="go('entry')">Done</button></div><div class="card bodycard anatomy-card"><div class="segmented">${['back','front'].map(x=>`<button class="${bodySide===x?'active':''}" onclick="bodySide='${x}';lastBodyRegion='';render()">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div><div class="bodypalette anatomy-palette"><span class="tiny">mild</span>${heat.slice(1).map((c,i)=>`<button aria-label="Intensity ${i+1}" aria-pressed="${intensity===i+1}" class="swatchbtn ${intensity===i+1?'active':''}" style="background:${c}" onclick="intensity=${i+1};render()"></button>`).join('')}<span class="tiny">worst</span></div>${bodyFigure()}<p class="mapsummary" aria-live="polite">${lastBodyRegion?esc(lastBodyRegion)+' · ':''}${visible} marked on this side · ${all} total</p><details class="anatomy-list"><summary>Select by region name ›</summary><div class="anatomy-list-grid">${zones.map(z=>`<button class="pill" style="${draft.map[z.key]?'background:'+heat[draft.map[z.key]]:''}" aria-pressed="${!!draft.map[z.key]}" onclick="mark('${z.key}')">${esc(z.label)}</button>`).join('')}</div></details>${old.length?`<details class="anatomy-list"><summary>${old.length} older region marks (preserved)</summary>${old.map(k=>`<div class="stat"><span>${esc(k)}</span><b>${esc(draft.map[k])}/5</b></div>`).join('')}</details>`:''}<button class="clearbtn" onclick="if(!Object.keys(draft.map).length||confirm('Clear all front and back symptom regions?')){draft.map={};lastBodyRegion='';render()}">No symptoms today</button><p class="tiny" style="margin-top:8px;text-align:center">Tap again with the same intensity to clear. Done returns to your entry; save the entry to keep changes.</p></div>`}
 function mark(k){let z=[...frontZones,...backZones].find(z=>z.key===k);if(!z)return;if(draft.map[k]===intensity){delete draft.map[k];lastBodyRegion=z.label+' cleared'}else{draft.map[k]=intensity;lastBodyRegion=z.label+' · '+intensity+'/5'}let y=window.scrollY,wasOpen=!!document.querySelector('.anatomy-list[open]');render();if(wasOpen){let list=document.querySelector('.anatomy-list');if(list)list.open=true}window.scrollTo(0,y)}
 const plans={'Squat Workout':['Squat','Step-up'],'Hip Hinge Workout':['Hip hinge','Single-leg hip hinge'],'Split Squat Workout':['Split squat','Single-leg hip hinge'],'Core Activation':['Core only'],'Core Relief':['Relief']};
-const workoutVideos={3:{'Squat Workout':'sBy_38jUgwM','Hip Hinge Workout':'_xBqfY0guGk'},4:{'Squat Workout':'3NmUOsrXO8s','Hip Hinge Workout':'BKG2aiGyYYs','Split Squat Workout':'XtXUPF6upQQ'}};
+const workoutVideos={3:{'Squat Workout':'sBy_38jUgwM','Hip Hinge Workout':'_xBqfY0guGk','Split Squat Workout':'ML6nW_p-fUQ'},4:{'Squat Workout':'3NmUOsrXO8s','Hip Hinge Workout':'BKG2aiGyYYs','Split Squat Workout':'XtXUPF6upQQ'}};
 const additionalWorkouts=[{title:'Whole Body 1',desc:'Bench press, chin-ups and sumo deadlift.',duration:'About 30 min',equipment:'Gym equipment required',img:'./additional_1.png'},{title:'Whole Body 2',desc:'Four exercises in a whole-body circuit.',duration:'About 25 min',equipment:'Gym equipment required',img:'./additional_2.png'},{title:'Upper Body 1',desc:'Presses and pulls, then shoulder and arm supersets.',duration:'About 35–40 min',equipment:'Gym equipment required',img:'./additional_3.png'},{title:'Upper Body 2',desc:'Single-arm presses and pulls.',duration:'About 30 min',equipment:'Gym equipment required',img:'./additional_4.png'},{title:'Low Load Abdominals 1',desc:'Cable and band exercises for core control.',duration:'About 20–25 min',equipment:'Gym equipment required',img:'./additional_5.png'},{title:'Low Load Abdominals 2',desc:'Bear crawls, side bends and side plank pulses.',duration:'About 20–25 min',equipment:'Gym equipment required',img:'./additional_6.png'}];
 function clampAdditional(){let max=additionalWorkouts.length-1;additionalIndex=Math.max(0,Math.min(max,additionalIndex||0));state.additionalIndex=additionalIndex}
 function shiftAdditional(dir){additionalIndex+=dir;clampAdditional();save();render()}
-function chooseAdditional(i){let item=additionalWorkouts[i];if(!item)return;state.additionalChoice=item.title;save();if(i===0){go('wholeBody1');return}if(i===1){go('wholeBody2');return}toast(item.title+' selected');render()}
+function chooseAdditional(i){let item=additionalWorkouts[i];if(!item)return;state.additionalChoice=item.title;save();if(i===0){go('wholeBody1');return}if(i===1){go('wholeBody2');return}go('additionalDetail')}
 function additionalSection(){clampAdditional();let count=additionalWorkouts.length;let dx=`calc(-${additionalIndex*78}% - ${additionalIndex*16}px)`;return `<div class="addshell"><div class="addhead"><div class="left"><span class="symbol">▥</span><div class="eyebrow" style="font-size:12px">Additional workouts</div><div class="addcount">${additionalIndex+1} of ${count}</div></div><div class="addnav"><button ${additionalIndex===0?'disabled':''} onclick="shiftAdditional(-1)" aria-label="Previous additional workout">‹</button><button ${additionalIndex===count-1?'disabled':''} onclick="shiftAdditional(1)" aria-label="Next additional workout">›</button></div></div><div class="carousel"><div class="carouseltrack" style="transform:translateX(${dx})">${additionalWorkouts.map((w,i)=>`<button class="addcard" onclick="chooseAdditional(${i})" aria-label="Select ${esc(w.title)}"><img class="addthumb" src="${w.img}" alt="${esc(w.title)}"><div class="addbody"><div class="addtitle"><h3>${esc(w.title)}</h3><span class="arrow">›</span></div><p>${esc(w.desc)}</p>${state.additionalChoice===w.title?'<span class="chosenpill">Selected</span>':''}<div class="addmeta"><div class="metaitem"><span class="ico">⌛</span><span>${esc(w.duration)}</span></div><div class="metaitem"><span class="ico">▥</span><span>${esc(w.equipment)}</span></div></div></div></button>`).join('')}</div></div></div>`}
 const wb1Exercises=[{name:'Bench Press',id:'p0JJbAiqaCk',alt:'Incline, decline, dumbbells, or cable press'},{name:'Chin-Ups',id:'1sOD4qkrfL4',alt:'Lat pulldown, assisted chin-ups, or seated row with chest support'},{name:'Sumo Deadlift',id:'TBfdjPKGBUY',alt:'Conventional deadlift, hip hinge, or rack pull'}];
 function wbVideo(id,title){return `<iframe class="video-frame" title="${esc(title)}" src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><a class="video-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Open in YouTube ↗</a>`}
+const referenceWorkouts={
+  "Upper Body 1": {
+    "title": "Upper Body 1",
+    "video": "w29vy_sH5ic",
+    "overview": [
+      "This workout focuses on the <b>push and pull muscles of the upper body</b> before finishing with two targeted supersets for shoulders and arms. It’s an excellent option for a day when you want to reduce spinal loading compared to the heavier “fundamentals” workouts.",
+      "The first two lifts — <b>bench press and chin-ups</b> — are the strength drivers of the session. Apply the same <b>discovery principles</b> you learned in Phase Three to dial in the right working weights and make each session progressive.",
+      "The supersets at the end give the shoulders and arms additional stimulus, rounding out the workout while keeping the spine relatively unloaded."
+    ],
+    "alternatives": [
+      [
+        "Bench Press",
+        "Incline, decline, dumbbells, or cable press"
+      ],
+      [
+        "Chin-Ups",
+        "Lat pulldown, assisted chin-ups, or seated row with chest support"
+      ],
+      [
+        "Shoulder Superset",
+        "Lateral raises, overhead press machine, or band press variations"
+      ],
+      [
+        "Arm Superset",
+        "Band curls, pushdowns, or dumbbell hammer curls"
+      ]
+    ],
+    "notes": [
+      "Complete each block fully before moving to the next (all sets of bench, then all chin-ups, then shoulders, then arms).",
+      "Use the <b>discovery method</b> to find your effective loads, then progress steadily.",
+      "This workout complements the Phase Four fundamentals by providing a focused <b>upper body session</b> with minimal spinal loading.",
+      "If equipment access is limited, substitute using the alternatives listed above."
+    ],
+    "exercises": [
+      [
+        "Bench Press",
+        "p0JJbAiqaCk",
+        5,
+        90,
+        false,
+        "Incline, decline, dumbbells, or cable press"
+      ],
+      [
+        "Chin-Ups",
+        "1sOD4qkrfL4",
+        5,
+        90,
+        false,
+        "Lat pulldown, assisted chin-ups, or seated row with chest support"
+      ],
+      [
+        "Angled Upright Rows",
+        "TVDp-hr7ClU",
+        3,
+        120,
+        true,
+        "Lateral raises, overhead press machine, or band press variations",
+        "Shoulder superset"
+      ],
+      [
+        "Arnold Press",
+        "Cq-7NeusNgI",
+        3,
+        120,
+        true,
+        "Lateral raises, overhead press machine, or band press variations",
+        "Shoulder superset"
+      ],
+      [
+        "Tricep Press",
+        "WhmjeOIF2jo",
+        3,
+        120,
+        true,
+        "Band curls, pushdowns, or dumbbell hammer curls",
+        "Arm superset"
+      ],
+      [
+        "Bicep Curls",
+        "iWMoR7dXFJE",
+        3,
+        120,
+        true,
+        "Band curls, pushdowns, or dumbbell hammer curls",
+        "Arm superset"
+      ]
+    ]
+  },
+  "Upper Body 2": {
+    "title": "Upper Body 2",
+    "video": "XO6NDjgc8-0",
+    "overview": [
+      "This session is designed to <b>train the upper body while challenging the core through asymmetrical loading</b>. By working one side at a time, you’ll develop stability and coordination in addition to upper body strength. It’s the ideal option when you want an efficient session that avoids heavy spinal loading.",
+      "Although you’ll likely be using <b>lighter weights</b> than in bilateral workouts, apply the same <b>discovery principles from Phase Three</b> to find the right loads and ensure progression. This shorter, time-efficient format also pairs well with <b>cardio afterwards</b> if desired."
+    ],
+    "alternatives": [
+      [
+        "Chest Press [L/R]",
+        "Dumbbell press, cable press, or machine press"
+      ],
+      [
+        "Pull Down [L/R]",
+        "Single-arm band pull down, single-arm lat pulldown machine, or assisted pull variation"
+      ],
+      [
+        "Curl & Press [L/R]",
+        "Band curl & press, kettlebell version, or barbell curl & press"
+      ]
+    ],
+    "notes": [
+      "Complete all 5 sets of one exercise before moving on to the next.",
+      "Work left and right sides back-to-back within each set.",
+      "Keep form strict and core braced — stability is the key challenge here.",
+      "This is a great option for days where you want <b>upper body training with minimal spinal load</b>.",
+      "Can be combined with cardio for a well-rounded shorter session."
+    ],
+    "exercises": [
+      [
+        "Chest Press",
+        "RV2mZMqCvJE",
+        5,
+        120,
+        true,
+        "Dumbbell press, cable press, or machine press"
+      ],
+      [
+        "Pull Down",
+        "3b83R3gTj-o",
+        5,
+        120,
+        true,
+        "Single-arm band pull down, single-arm lat pulldown machine, or assisted pull variation"
+      ],
+      [
+        "Curl & Press",
+        "VOFyxHWGl_I",
+        5,
+        120,
+        true,
+        "Band curl & press, kettlebell version, or barbell curl & press"
+      ]
+    ]
+  },
+  "Low Load Abdominals 1": {
+    "title": "Low Load Abdominals 1",
+    "video": "F0vuh0IyoRc",
+    "overview": [
+      "This session is a <b>low load, low strain option</b> that helps you practice activating and controlling the midsection without the heavier loading of the fundamental or essential workouts. It’s designed to fit neatly into your weekly routine as either a <b>recovery session</b> or an <b>alternative workout</b> when you want something less intense.",
+      "The focus here is on controlled movement and core engagement using cables and bands. These exercises target rotation, anti-rotation, lateral stability, and hip control — all critical components of a resilient core.",
+      "This session also pairs well with <b>cardio</b>, making it a flexible option for days where you want to train but keep the load lower."
+    ],
+    "alternatives": [
+      [
+        "Pallof Press",
+        "Band variation or machine version"
+      ],
+      [
+        "Abdominal Rotation",
+        "Band version, medicine ball rotation, or cable woodchop"
+      ],
+      [
+        "Side Bend",
+        "Dumbbell side bends or banded alternatives"
+      ],
+      [
+        "Standing Hip Flexors with Glute Band",
+        "Seated hip flexor lifts, lying straight leg raises, or band-resisted marches"
+      ]
+    ],
+    "notes": [
+      "Complete all 3 sets of one exercise before moving to the next.",
+      "Work left and right sides back-to-back within each set.",
+      "Prioritise <b>form, control, and core bracing</b> over speed or load.",
+      "Ideal for recovery days, lighter training sessions, or pairing with cardio for a balanced workout.",
+      "If you’re unsure about form, post a clip in the Members Area for tailored guidance."
+    ],
+    "exercises": [
+      [
+        "Pallof Press with Cables",
+        "hvmf70EOEl8",
+        3,
+        90,
+        true,
+        "Band variation or machine version"
+      ],
+      [
+        "Abdominal Rotation with Cables",
+        "6wtO5TncQV0",
+        3,
+        90,
+        true,
+        "Band version, medicine ball rotation, or cable woodchop"
+      ],
+      [
+        "Side Bend with Cables",
+        "X6ysz0C1_ks",
+        3,
+        90,
+        true,
+        "Dumbbell side bends or banded alternatives"
+      ],
+      [
+        "Standing Hip Flexors with Glute Band",
+        "i0dhnHIN7gA",
+        3,
+        90,
+        true,
+        "Seated hip flexor lifts, lying straight leg raises, or band-resisted marches"
+      ]
+    ]
+  },
+  "Low Load Abdominals 2": {
+    "title": "Low Load Abdominals 2",
+    "video": "VfUEAiAIwKo",
+    "overview": [
+      "This session is designed to be a <b>step up in difficulty</b>, focusing on <b>lateral stabilisation</b> to enhance core activation. With exercises like <b>bear crawls</b> and <b>side plank variations</b>, you’ll be engaging the midsection in more demanding positions that also call on upper body strength.",
+      "Correct engagement is critical: always prioritise quality activation of the core over adding more load or rushing through reps. If needed, choose easier versions (e.g. Copenhagen plank from the knee) to ensure you’re feeling proper engagement.",
+      "This workout is particularly effective when paired with <b>cardio</b> for a time-efficient session."
+    ],
+    "alternatives": [
+      [
+        "Bear Crawls",
+        "bird dog or dead bugs"
+      ],
+      [
+        "Side Plank Pulses (Copenhagen)",
+        "Knee-supported version, standard side plank hold, or band-resisted side plank"
+      ],
+      [
+        "Side Bends",
+        "Band-resisted bends or dumbbell side bends"
+      ],
+      [
+        "Side Plank Pulses (Clam Shell)",
+        "Glute bridge clams, side-lying banded clams, or static side plank"
+      ]
+    ],
+    "notes": [
+      "Complete all 3 sets of each exercise before progressing to the next.",
+      "Work left and right sides back-to-back for the [L/R] movements.",
+      "Focus on <b>engagement first</b> — correct core activation beats heavier loads or sloppy reps.",
+      "Some exercises require significant upper body involvement; scale as needed.",
+      "Ideal as a <b>more advanced alternative</b> to the low strain core workout, and works well when combined with cardio."
+    ],
+    "exercises": [
+      [
+        "Bear Crawls",
+        "T5c4gCKeCGE",
+        3,
+        60,
+        false,
+        "bird dog or dead bugs"
+      ],
+      [
+        "Side Plank Pulses (Copenhagen)",
+        "ibrRzo1ThcQ",
+        3,
+        120,
+        true,
+        "Knee-supported version, standard side plank hold, or band-resisted side plank"
+      ],
+      [
+        "Side Bends",
+        "X6ysz0C1_ks",
+        3,
+        120,
+        true,
+        "Band-resisted bends or dumbbell side bends"
+      ],
+      [
+        "Side Plank Pulses (Clam Shell)",
+        "J8txB0RpwZ8",
+        3,
+        120,
+        true,
+        "Glute bridge clams, side-lying banded clams, or static side plank"
+      ]
+    ]
+  }
+};
+
+function referenceExercise(ex){
+  const [name,id,sets,seconds,eachSide,alt,block]=ex;
+  return `<article class="wb-exercise"><details class="wb-details"><summary><span class="symbol" aria-hidden="true">▶</span><div class="exercise-title"><h3>${esc(name)}</h3><small>Technique video</small></div></summary>${wbVideo(id,name+' technique')}</details><div class="wb-meta">${block?`<p class="tiny" style="color:var(--green);font-weight:750">${esc(block)}</p>`:''}<p class="mini">▥ &nbsp; ${sets} sets of 10 reps${eachSide?' · Each side':''}</p><p class="mini">⌛ &nbsp; About ${seconds} seconds a set</p><p class="mini">⇄ &nbsp; <b>Alternatives:</b> ${esc(alt)}</p></div></article>`;
+}
+function additionalDetail(){
+  const w=referenceWorkouts[state.additionalChoice];
+  if(!w)return workout();
+  const meta=additionalWorkouts.find(a=>a.title===w.title);
+  return `${back('workout')}${head(esc(w.title),'Additional Workouts')}<section class="card followalong"><div class="eyebrow">Follow along</div>${wbVideo(w.video,w.title+' follow along')}</section><section class="card wb-info"><div class="metaitem">⌛ &nbsp; ${esc(meta.duration)}</div><div class="metaitem">▥ &nbsp; ${esc(meta.equipment)}</div><div class="divider"></div><details class="wb-details" open><summary>More information</summary><h3>Workout Overview</h3>${w.overview.map(p=>`<p>${p}</p>`).join('')}<div class="divider"></div><h3>Alternative Options</h3><ul>${w.alternatives.map(([label,alt])=>`<li><b>${esc(label)}:</b> ${esc(alt)}</li>`).join('')}</ul><div class="divider"></div><h3>Final Notes</h3><ul>${w.notes.map(n=>`<li>${n}</li>`).join('')}</ul></details></section><h3 class="sectiontitle">Exercises</h3><section class="card">${w.exercises.map(referenceExercise).join('')}</section><button class="btn soft wide" onclick="go('workout')">Back to workouts</button>`;
+}
 function wholeBody1(){return `${back('workout')}${head('Whole Body 1','Additional Workouts')}<section class="card followalong"><div class="eyebrow">Follow along</div>${wbVideo('cFANUcjoLJU','Whole Body 1 overview')}</section><section class="card wb-info"><h3>Workout overview</h3><p>Bench press, chin-ups and sumo deadlift.</p><div class="divider"></div><div class="metaitem">⌛ &nbsp; About 30 min</div><div class="metaitem">▥ &nbsp; Gym equipment required</div><div class="divider"></div><details class="wb-details" open><summary>More information</summary><h3>Workout Overview</h3><p>This is a highly efficient whole-body workout covering the three fundamental pillars of strength: push, pull, and lower body loading. It’s designed to deliver balanced progress across your core competencies while keeping things simple and predictable.</p><p>You’ll complete all 5 sets of bench press first, then move on to all 5 sets of chin-ups, and finally all 5 sets of sumo deadlifts. With the 2-minute rhythm (work + rest), each exercise block takes exactly 10 minutes, giving you a 30-minute session start to finish.</p><p>When performed with the right loads, you can expect steady improvements in strength month after month. Alternatively, running it with submaximal weights (50–60% of your normal load) works perfectly for active recovery, letting you refine technique and range of motion without heavy strain. It’s also a great route back into training after a break, prioritising compound movements before adding more variety.</p><h3>Final Notes</h3><ul><li>Stick to the 2-minute rhythm — do your 10 reps, rest for the remainder, repeat until all 5 sets are done.</li><li>Complete each exercise fully before progressing to the next.</li><li>Prioritise clean form and aggravation-free reps over chasing heavier weights.</li><li>This workout adapts to your needs: main session, active recovery, or a reintroduction to training.</li></ul></details></section><section class="card">${wb1Exercises.map(e=>`<article class="wb-exercise"><details class="wb-details"><summary><span class="symbol">▥</span><div class="exercise-title"><h3>${e.name}</h3><small>More details</small></div></summary>${wbVideo(e.id,e.name+' technique')}</details><div class="wb-meta"><p class="mini">▥ &nbsp; 5 sets of 10 reps</p><p class="mini">⌛ &nbsp; About 120 seconds a set</p><p class="mini">⇄ &nbsp; <b>Alternatives:</b> ${e.alt}</p></div></article>`).join('')}</section><div class="wb-start"><button class="btn" onclick="startWholeBody1()">Start this workout</button></div>`}
 function startWholeBody1(){if(timer){clearInterval(timer);timer=null}timerEnd=0;work={type:'Whole Body 1',additional:true,date:today(),sets:wb1Exercises.flatMap(e=>Array.from({length:5},()=>({name:e.name,kg:'',reps:'',left:'',right:'',depth:'',variation:'',equipment:'',status:'',flag:false,eligible:false}))),rpe:1,note:''};prefillWorkout(work);openGroups=new Set([wb1Exercises[0].name]);go('session')}
 function chosenWorkoutPhase(){return [3,4].includes(state.workoutPhase)?state.workoutPhase:state.profile.phase===3?3:4}
@@ -165,10 +463,19 @@ function typedLifts(){let rows=[],unknown=0;state.sessions.forEach((s,i)=>{if(s.
 function liftShape(t,x,y,r=4,extra=''){let f=`fill="${t.color}" ${extra}`;switch(t.shape){case'diamond':return `<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z" ${f}/>`;case'square':return `<rect x="${x-r*.8}" y="${y-r*.8}" width="${r*1.6}" height="${r*1.6}" rx=".7" ${f}/>`;case'triangle':return `<path d="M${x} ${y-r}L${x+r*.95} ${y+r*.8}L${x-r*.95} ${y+r*.8}Z" ${f}/>`;default:return `<circle cx="${x}" cy="${y}" r="${r*.85}" ${f}/>`}}
 function markerIcon(t){return `<svg class="markericon" viewBox="0 0 20 20" aria-hidden="true">${liftShape(t,10,10,8)}</svg>`}
 function pointInfo(i){let p=typedLifts().rows.find(p=>p.i===i),el=$('#pointdetail');if(!p||!el)return;let t=liftTypes.find(t=>t.key===p.key);el.textContent=t.label+' · '+kgText(p.kg)+' kg · '+fmt(p.date,{day:'numeric',month:'short',year:'numeric'})+(p.flag?' · aggravation flagged':'')}
-function typedChart(rows,cut,end){let data=rows.filter(p=>p.date>=cut&&p.date<=end);if(!data.length)return `<div class="chartempty"><p>No Phase 3 / 4 squat or hip hinge records in the last 6 weeks.</p></div>`;let min=Math.min(...data.map(p=>p.kg)),max=Math.max(...data.map(p=>p.kg));let raw=Math.max(2,(max-min)/4),mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=raw)||10*mag;let lo=Math.max(0,Math.floor(min/step)*step-step),hi=Math.ceil(max/step)*step+step;let L=33,R=249,T=19,B=209,dayms=86400000,utc=d=>Date.parse(d+'T00:00:00Z'),dateAt=n=>new Date(utc(cut)+n*dayms).toISOString().slice(0,10),X=d=>L+(utc(d)-utc(cut))/(utc(end)-utc(cut))*(R-L),Y=k=>B-(k-lo)/(hi-lo)*(B-T);let pts=data.map(p=>({...p,x:X(p.date),y:Y(p.kg)}));let latest=liftTypes.map(t=>pts.filter(p=>p.key===t.key).at(-1)).filter(Boolean);let labels=latest.map(p=>({...p,t:liftTypes.find(t=>t.key===p.key),ly:p.y})).sort((a,b)=>a.y-b.y);const top=23,bottom=205,gap=38;for(let i=0;i<labels.length;i++)labels[i].ly=Math.max(top,labels[i].ly,i?labels[i-1].ly+gap:top);for(let i=labels.length-1;i>=0;i--)labels[i].ly=Math.min(labels[i].ly,i===labels.length-1?bottom:labels[i+1].ly-gap);let grid=[];for(let k=lo;k<=hi+step*.01;k+=step)grid.push(`<line x1="${L}" x2="${R}" y1="${Y(k)}" y2="${Y(k)}" stroke="#e2e6e3"/><text x="${L-6}" y="${Y(k)+3}" text-anchor="end">${kgText(k)}</text>`);let ticks=[0,10,20,30,41].map((n,i)=>`<line x1="${X(dateAt(n))}" x2="${X(dateAt(n))}" y1="${B}" y2="${B+4}" stroke="#929c9e"/><text x="${X(dateAt(n))}" y="${B+17}" text-anchor="${i===0?'start':i===4?'end':'middle'}">${fmt(dateAt(n))}</text>`);let line=`<polyline points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="#c3c9c5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`;let points=pts.map(p=>{let t=liftTypes.find(t=>t.key===p.key),isLast=latest.some(z=>z.i===p.i),name=`${t.label} · ${kgText(p.kg)} kg · ${fmt(p.date)}${p.flag?' · aggravation flagged':''}`;return `<g class="data-point" role="button" tabindex="0" aria-label="${esc(name)}" onclick="pointInfo(${p.i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pointInfo(${p.i})}"><title>${esc(name)}</title>${liftShape(t,p.x,p.y,isLast?5.9:4.3,'stroke="white" stroke-width=".9"')}${p.flag?`<circle cx="${p.x}" cy="${p.y}" r="7" fill="none" stroke="#c04a39" stroke-width="1.2"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="8" fill="transparent"/></g>`}).join('');let tags=labels.map(p=>`<path d="M${p.x+5} ${p.y} L${R+5} ${p.y} L${R+11} ${p.ly}" stroke="${p.t.color}" stroke-width=".9" fill="none" opacity=".8"/><rect x="${R+11}" y="${p.ly-15}" width="98" height="31" rx="6" fill="${p.t.tint}" stroke="${p.t.color}" stroke-width=".6"/><text class="callout-name" x="${R+17}" y="${p.ly-3}">${p.t.label}</text><text class="callout-kg" x="${R+17}" y="${p.ly+10}">${kgText(p.kg)} kg${p.flag?' ⚑':''}</text>`).join('');return `<svg class="typedchart" viewBox="0 0 363 235" role="group" aria-label="Workout progress by type over the last six weeks"><text x="5" y="9">kg</text>${grid.join('')}<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="#929c9e" stroke-width=".9"/>${ticks.join('')}${line}${tags}${points}</svg><p class="pointdetail" id="pointdetail" aria-live="polite">Tap a point to see its date and weight.</p>`}
-function progressByType(m){let {rows,unknown}=typedLifts(),cut=dateKey(dayAdd(new Date(),-41)),end=today();return `<section class="card progress-card"><div class="progress-summary"><div><p class="tiny">Best lift · last 6 weeks</p><div class="big progress-weight">${m.kg}<small> kg</small></div><p style="color:var(--green)">${Math.round(m.pct)}% body weight</p><div class="track"><b style="width:${Math.max(0,Math.min(100,m.pct))}%"></b></div></div><div style="text-align:right"><p class="tiny">Body weight</p><h3>${currentWeight()||'—'} kg</h3></div></div><div class="divider"></div><h3 class="progress-heading">Workout progress by type</h3><p class="tiny">Last 6 weeks · ${fmt(cut)} – ${fmt(end)}</p>${typedChart(rows,cut,end)}<div class="typedlegend">${liftTypes.map(t=>`<span>${markerIcon(t)}${t.label}</span>`).join('')}</div><div class="divider"></div><div class="eyebrow">Latest by type</div><div class="latest-list">${liftTypes.map(t=>{let p=rows.filter(p=>p.key===t.key).at(-1);return `<div class="latest-row">${markerIcon(t)}<div class="latest-label">${t.label}<small>${p?fmt(p.date,{day:'numeric',month:'short',year:'numeric'})+(p.date<cut?' · older than 6 weeks':''):'No recorded session'}</small>${p?.flag?'<small class="latest-flag">⚑ Aggravation flagged</small>':''}</div><div class="latest-value">${p?kgText(p.kg)+' kg':'—'}</div></div>`}).join('')}</div><p class="progress-foot">Each point shows the highest recorded weight of the main exercise in one completed session, including flagged sets. The latest list uses all dated sessions, not personal records. The overall best lift above keeps its existing pain-unflagged calculation.</p>${unknown?`<p class="progress-foot">${unknown} older session${unknown===1?' has':'s have'} no recorded phase and cannot be classified.</p>`:''}</section>`}
+let chartMode='fit';
+function progressWindow(rows,end=today()){
+  const now=new Date(end+'T12:00:00'),minimum=dateKey(dayAdd(now,-41)),limit=dateKey(dayAdd(now,-364));
+  const first=rows[0]?.date;
+  const cut=first&&first<minimum?(first<limit?limit:first):minimum;
+  return {cut,end};
+}
+function setChartMode(mode){if(!['fit','scroll'].includes(mode))return;chartMode=mode;const y=window.scrollY;render();window.scrollTo(0,y)}
+function typedChart(rows,cut,end){let data=rows.filter(p=>p.date>=cut&&p.date<=end);if(!data.length)return `<div class="chartempty"><p>No Phase 3 / 4 squat or hip hinge records in this date range.</p></div>`;let min=Math.min(...data.map(p=>p.kg)),max=Math.max(...data.map(p=>p.kg));let raw=Math.max(2,(max-min)/4),mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=raw)||10*mag;let lo=Math.max(0,Math.floor(min/step)*step-step),hi=Math.ceil(max/step)*step+step;let dayms=86400000,utc=d=>Date.parse(d+'T00:00:00Z'),span=Math.max(1,Math.round((utc(end)-utc(cut))/dayms)),chartWidth=chartMode==='scroll'?Math.max(363,Math.round(363+(span-41)*4.5)):363,L=33,R=chartWidth-114,T=19,B=209,dateAt=n=>new Date(utc(cut)+n*dayms).toISOString().slice(0,10),X=d=>L+(utc(d)-utc(cut))/(span*dayms)*(R-L),Y=k=>B-(k-lo)/(hi-lo)*(B-T);let pts=data.map(p=>({...p,x:X(p.date),y:Y(p.kg)}));let latest=liftTypes.map(t=>pts.filter(p=>p.key===t.key).at(-1)).filter(Boolean);let labels=latest.map(p=>({...p,t:liftTypes.find(t=>t.key===p.key),ly:p.y})).sort((a,b)=>a.y-b.y);const top=23,bottom=205,gap=38;for(let i=0;i<labels.length;i++)labels[i].ly=Math.max(top,labels[i].ly,i?labels[i-1].ly+gap:top);for(let i=labels.length-1;i>=0;i--)labels[i].ly=Math.min(labels[i].ly,i===labels.length-1?bottom:labels[i+1].ly-gap);let grid=[];for(let k=lo;k<=hi+step*.01;k+=step)grid.push(`<line x1="${L}" x2="${R}" y1="${Y(k)}" y2="${Y(k)}" stroke="#e2e6e3"/><text x="${L-6}" y="${Y(k)+3}" text-anchor="end">${kgText(k)}</text>`);let tickCount=chartMode==='scroll'?Math.max(4,Math.floor((R-L)/63)):4;
+let ticks=Array.from({length:tickCount+1},(_,i)=>Math.round(span*i/tickCount)).map((n,i)=>`<line x1="${X(dateAt(n))}" x2="${X(dateAt(n))}" y1="${B}" y2="${B+4}" stroke="#929c9e"/><text x="${X(dateAt(n))}" y="${B+17}" text-anchor="${i===0?'start':i===tickCount?'end':'middle'}">${fmt(dateAt(n),span>90&&chartMode==='fit'?{month:'short',year:'2-digit'}:{day:'numeric',month:'short'})}</text>`);let line=`<polyline points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="#c3c9c5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`;let points=pts.map(p=>{let t=liftTypes.find(t=>t.key===p.key),isLast=latest.some(z=>z.i===p.i),name=`${t.label} · ${kgText(p.kg)} kg · ${fmt(p.date)}${p.flag?' · aggravation flagged':''}`;return `<g class="data-point" role="button" tabindex="0" aria-label="${esc(name)}" onclick="pointInfo(${p.i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pointInfo(${p.i})}"><title>${esc(name)}</title>${liftShape(t,p.x,p.y,isLast?5.9:4.3,'stroke="white" stroke-width=".9"')}${p.flag?`<circle cx="${p.x}" cy="${p.y}" r="7" fill="none" stroke="#c04a39" stroke-width="1.2"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="8" fill="transparent"/></g>`}).join('');let tags=labels.map(p=>`<path d="M${p.x+5} ${p.y} L${R+5} ${p.y} L${R+11} ${p.ly}" stroke="${p.t.color}" stroke-width=".9" fill="none" opacity=".8"/><rect x="${R+11}" y="${p.ly-15}" width="98" height="31" rx="6" fill="${p.t.tint}" stroke="${p.t.color}" stroke-width=".6"/><text class="callout-name" x="${R+17}" y="${p.ly-3}">${p.t.label}</text><text class="callout-kg" x="${R+17}" y="${p.ly+10}">${kgText(p.kg)} kg${p.flag?' ⚑':''}</text>`).join('');return `<div class="chart-scroll" id="progressChartScroll" tabindex="0" role="region" aria-label="Workout history chart"><svg class="typedchart" viewBox="0 0 ${chartWidth} 235" ${chartMode==='scroll'?`style="min-width:${chartWidth}px"`:''} role="group" aria-label="Workout progress by type from ${cut} to ${end}"><text x="5" y="9">kg</text>${grid.join('')}<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="#929c9e" stroke-width=".9"/>${ticks.join('')}${line}${tags}${points}</svg></div><p class="pointdetail" id="pointdetail" aria-live="polite">Tap a point to see its date and weight.</p>`}
+function progressByType(m,compact=false){let {rows,unknown}=typedLifts(),{cut,end}=progressWindow(rows);return `<section class="card progress-card">${compact?'':`<div class="progress-summary"><div><p class="tiny">Best lift · last 6 weeks</p><div class="big progress-weight">${m.kg}<small> kg</small></div><p style="color:var(--green)">${Math.round(m.pct)}% body weight</p><div class="track"><b style="width:${Math.max(0,Math.min(100,m.pct))}%"></b></div></div><div style="text-align:right"><p class="tiny">Body weight</p><h3>${currentWeight()||'—'} kg</h3></div></div><div class="divider"></div>`}<h3 class="progress-heading">Workout progress by type</h3><p class="tiny chart-range">${fmt(cut,{day:'numeric',month:'short',year:'numeric'})} – ${fmt(end,{day:'numeric',month:'short',year:'numeric'})}<br>History expands with your records · up to 1 year</p>${rows.some(p=>p.date>=cut&&p.date<=end)?`<div class="chart-views" role="group" aria-label="Chart view"><button type="button" class="${chartMode==='fit'?'active':''}" aria-pressed="${chartMode==='fit'}" onclick="setChartMode('fit')">Full history</button><button type="button" class="${chartMode==='scroll'?'active':''}" aria-pressed="${chartMode==='scroll'}" onclick="setChartMode('scroll')">Scrollable detail</button></div>`:''}${typedChart(rows,cut,end)}${chartMode==='scroll'&&rows.some(p=>p.date>=cut&&p.date<=end)?'<p class="tiny">Swipe sideways to see earlier sessions.</p>':''}<div class="typedlegend">${liftTypes.map(t=>`<span>${markerIcon(t)}${t.label}</span>`).join('')}</div><div class="divider"></div><div class="eyebrow">Latest by type</div><div class="latest-list">${liftTypes.map(t=>{let p=rows.filter(p=>p.key===t.key).at(-1);return `<div class="latest-row">${markerIcon(t)}<div class="latest-label">${t.label}<small>${p?fmt(p.date,{day:'numeric',month:'short',year:'numeric'})+(p.date<cut?' · outside chart range':''):'No recorded session'}</small>${p?.flag?'<small class="latest-flag">⚑ Aggravation flagged</small>':''}</div><div class="latest-value">${p?kgText(p.kg)+' kg':'—'}</div></div>`}).join('')}</div><p class="progress-foot">Each point shows the highest recorded weight of the main exercise in one completed session, including flagged sets. The latest list uses all dated sessions, not personal records. The overall best lift above keeps its existing pain-unflagged calculation.</p>${unknown?`<p class="progress-foot">${unknown} older session${unknown===1?' has':'s have'} no recorded phase and cannot be classified.</p>`:''}</section>`}
 function milestones(){let m=metrics();return `${back('home')}${head('Spine Resilience Milestones','Your milestone journey — updated from your logged sets')}${progressByType(m)}<section class="card">${[20,45,100].map(x=>{let r=m.a.find(a=>a.kg>=x*(currentWeight()||1)/100);return stat(`${r?'●':'○'} ${x}% (${+(x*(currentWeight()||1)/100).toFixed(1)} kg BW)`,r?(r.baseline?'Baseline reached':'Reached '+fmt(r.date)):'Not reached')}).join('')}</section><section class="card"><div class="eyebrow">Your phase</div>${stat('Current phase','Phase '+state.profile.phase)}${stat('Last personal best',m.pb.kg?`${m.pb.kg} kg · ${fmt(m.pb.date)}`:'—')}${stat('Workouts since',m.pb.date?state.sessions.filter(s=>s.date>m.pb.date).length+' sessions':'—')}<p class="tiny">Milestones are tracking metrics, not medical clearance or a recommendation to increase weight. This version counts pain-unflagged loaded exercise sets with recorded reps.</p></section>`}function month(){let m=monthCursor.toLocaleDateString('en-GB',{month:'long',year:'numeric'}),prefix=dateKey(monthCursor).slice(0,7);return `${back('journal')}${head('Monthly journal','Tap a date to view or log an entry.')}<section class="card"><div class="row"><button class="iconbtn" onclick="shiftMonth(-1)">‹</button><h3>${m}</h3><button class="iconbtn" onclick="shiftMonth(1)">›</button></div>${calendar(true)}<div class="divider"></div>${stat('Days logged',Object.keys(state.entries).filter(k=>k.startsWith(prefix)).length)}${stat('Workouts',state.sessions.filter(s=>s.date.startsWith(prefix)).length)}</section>`}function shiftMonth(n){monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+n,1);render()}
 function settings(){let p=state.profile;return `${back('home')}${head('Your profile',p.weight>0?'Settings & local data':'First setup · enter your starting values')}<section class="card"><div class="field"><label>Name</label><input id="pn" value="${esc(p.name)}"></div><div class="field"><label>Body weight (kg)</label><input id="pw" type="number" min="1" max="500" step="0.1" value="${p.weight}"></div><div class="field"><label>Phase</label><select id="pp">${[1,2,3,4].map(x=>`<option ${x===p.phase?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Previous sessions (starting count)</label><input id="ps" type="number" min="0" step="1" value="${p.priorSessions}"></div><div class="field"><label>Previous best lift (kg)</label><input id="pb" type="number" min="0" step="0.1" value="${p.priorBest}"></div><div class="field"><label>Previous best date</label><input id="pd" type="date" value="${p.priorDate}"></div><p class="tiny" style="margin:12px 0">Enter your own starting values on this device. Previous totals do not create individual historical records.</p><button class="btn wide" onclick="saveProfile()">Save profile</button></section><section class="card"><h3>Data & backup</h3><p class="mini" style="margin:8px 0 14px">Your records stay in this app’s local storage. No account, no tracking, and no data uploads. Local storage can be lost if you remove the app or clear website data. Export regular backups to Files (iCloud Drive if desired).</p><div class="stack"><button class="btn soft" onclick="exportData()">Export JSON backup</button><button class="btn ghost" onclick="$('#import').click()">Import JSON backup</button><button class="btn ghost" onclick="exportCSV()">Export journal / sets CSV</button></div></section>`}function saveProfile(){let p={name:$('#pn').value.trim()||'User',weight:+$('#pw').value,phase:+$('#pp').value,priorSessions:+$('#ps').value,priorBest:+$('#pb').value,priorDate:$('#pd').value};if(!Number.isFinite(p.weight)||p.weight<=0||p.weight>500||!Number.isInteger(p.priorSessions)||p.priorSessions<0||!Number.isFinite(p.priorBest)||p.priorBest<0||!validDate(p.priorDate)){toast('Check profile values.');return}if(p.phase!==state.profile.phase)delete state.workoutPhase;state.profile=p;saved('Profile saved');go('home')}function download(name,data,type){let b=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}async function exportData(){let name='spine-journal-'+today()+'.json',data=JSON.stringify(state,null,2),file=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Spine Journal backup'});return}catch(e){if(e.name==='AbortError')return}}download(name,data,'application/json')}function exportCSV(){let rows=[['date','kind','pain_rating_1_worst_5_none','relief','rest','aggravation','note','body_map','workout','exercise','kg','reps','depth','flag','rpe','left_reps','right_reps','variation','equipment','status','body_weight_kg','walking_minutes','sleep_hours','symptom_types','workout_phase','workout_saved_at','day_aggravation','circuit_round']];for(let [k,e] of Object.entries(state.entries)){let r=[k,'journal',e.pain,e.relief,e.rest,e.aggravation,e.note,JSON.stringify(e.map)];while(r.length<20)r.push('');r.push(e.weight??'',e.walking??'',e.sleep??'',(e.symptoms||[]).join('; '),'','',dayFlag(k));rows.push(r);}for(let s of state.sessions){for(let x of s.sets.length?s.sets:[{}])rows.push([s.date,'workout','','','','',s.note,'',s.type,x.name,x.kg,x.reps,x.depth,x.flag,s.rpe,x.left,x.right,x.variation,x.equipment,x.status,'','','','',s.phase??'',s.savedAt??'',dayFlag(s.date),x.round??''])}let csv=rows.map(r=>r.map(x=>{let v=String(x??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');download('spine-journal-'+today()+'.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 $('#import').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;let x=JSON.parse(await file.text());if(!x.profile||!x.entries||!Array.isArray(x.sessions)||!Number.isFinite(x.profile.weight)||x.profile.weight<=0||!Number.isInteger(x.profile.priorSessions)||x.profile.priorSessions<0||!Number.isFinite(x.profile.priorBest)||!validDate(x.profile.priorDate)||!Object.entries(x.entries).every(([k,v])=>validDate(k)&&v&&v.map&&Number.isInteger(v.pain)&&v.pain>=1&&v.pain<=5&&(!v.symptoms||Array.isArray(v.symptoms)&&v.symptoms.every(t=>typeof t==='string')))||!x.sessions.every(s=>s&&typeof s.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(s.id)&&validDate(s.date)&&typeof s.type==='string'&&Array.isArray(s.sets)&&s.sets.every(z=>Number.isFinite(z.kg)&&Number.isFinite(z.reps))))throw Error('invalid');if(confirm('Replace local records with this backup?')){state=x;saved('Backup imported');go('home')}}catch(err){toast('Invalid backup file.')}finally{e.target.value=''}};
-function learn(){return `${head('Learn','Your personal training log reference')}${workoutNotes()}<section class="card"><h3>Core activation</h3><p>Dead bug and marching bridge · five alternating rounds in the screenshot routine.</p><div class="divider"></div><h3>Phase 4 workouts</h3><p>Squat + Step-up · Hip hinge + Single-leg hip hinge · Split squat + Single-leg hip hinge. Record only exercises you actually perform.</p><div class="divider"></div><h3>Tracking guide</h3><p>Pain rating: 1 = worst, 5 = none. The flag on a set denotes symptoms. Half/full depth is a personal log field. Weights are recorded as total external load.</p><div class="divider"></div><h3>Important</h3><p>This is a tracking tool, not a rehabilitation prescription. It does not decide when to increase load, switch phases or train through symptoms. Original instructional videos and the clinical rules of the referenced app are not included.</p></section>`}function render(){let pages={home,journal,entry,body,workout,session,milestones,month,settings,detail,learn,wholeBody1,wholeBody2};if(page==='entry'&&!draft)page='journal';if(page==='body'&&!draft)page='journal';if(page==='session'&&!work)page='workout';app.innerHTML=(!storageOK?'<p class="warn" style="margin-bottom:12px">Local storage unavailable. Export backups to keep records.</p>':'')+pages[page]();nav();if(page==='session'){updateSessionSummary();if(timerEnd>Date.now())updateTimer()}}render();
+function learn(){return `${head('Learn','Your personal training log reference')}${workoutNotes()}<section class="card"><h3>Core activation</h3><p>Dead bug and marching bridge · five alternating rounds in the screenshot routine.</p><div class="divider"></div><h3>Phase 4 workouts</h3><p>Squat + Step-up · Hip hinge + Single-leg hip hinge · Split squat + Single-leg hip hinge. Record only exercises you actually perform.</p><div class="divider"></div><h3>Tracking guide</h3><p>Pain rating: 1 = worst, 5 = none. The flag on a set denotes symptoms. Half/full depth is a personal log field. Weights are recorded as total external load.</p><div class="divider"></div><h3>Important</h3><p>This is a tracking tool, not a rehabilitation prescription. It does not decide when to increase load, switch phases or train through symptoms. Original instructional videos and the clinical rules of the referenced app are not included.</p></section>`}function render(){let pages={home,journal,entry,body,workout,session,milestones,month,settings,detail,learn,wholeBody1,wholeBody2,additionalDetail};if(page==='entry'&&!draft)page='journal';if(page==='body'&&!draft)page='journal';if(page==='session'&&!work)page='workout';app.innerHTML=(!storageOK?'<p class="warn" style="margin-bottom:12px">Local storage unavailable. Export backups to keep records.</p>':'')+pages[page]();nav();if(chartMode==='scroll'){const c=$('#progressChartScroll');if(c)c.scrollLeft=c.scrollWidth}if(page==='session'){updateSessionSummary();if(timerEnd>Date.now())updateTimer()}}render();
 </script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{});} </script></body></html>
