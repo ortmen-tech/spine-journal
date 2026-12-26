@@ -24,12 +24,56 @@ body:has(.nav:not([hidden])) #app{padding-bottom:calc(104px + env(safe-area-inse
 .chart-views button{flex:1;min-height:38px;font-size:12px;padding:7px 8px;border:1px solid #d8ddd8;border-radius:12px;background:#fff;color:var(--sub);font-weight:700}
 .chart-views button.active{background:var(--mint);color:var(--green);border-color:#b9d6c9}
 .chart-range{line-height:1.6}
+/* v3.17 — insights, symptom intensity and local reports */
+.symptom-chips{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 2px}
+.symptom-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:10px;background:#e9e3ee;color:#5c4965;font-size:12px;line-height:1.25;font-weight:650;white-space:nowrap}
+.symptom-chip.side{background:#dcece5;color:#225b50}.symptom-chip b{font-size:10px;font-weight:750;opacity:.9}
+.severity-box{border:1px solid #dce5dd;border-radius:15px;padding:12px;margin:2px 0 18px;background:#f4f7f3}
+.severity-box h3{font-size:16px}.severity-box .tiny{margin:6px 0}
+.severity-row{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,1.7fr);align-items:center;gap:6px;margin:10px 0}
+.severity-row label{color:var(--ink);overflow-wrap:anywhere}
+.severity-scale{display:flex;gap:4px}.severity-scale button{flex:1;min-width:0;min-height:40px;padding:0;border:1px solid #dedfdb;background:#fff;border-radius:9px;font-size:13px;font-weight:750}
+.severity-scale button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.insight-controls{padding:13px 12px}.insight-tabs,.range-buttons{display:flex;gap:5px;flex-wrap:wrap}.insight-tabs button,.range-buttons button{flex:1 1 auto;padding:9px 7px;min-height:39px;border:1px solid #dce2de;border-radius:13px;background:#fff;color:var(--sub);font-size:12px;font-weight:750;white-space:nowrap}
+.insight-tabs button.active,.range-buttons button.active{color:white;background:var(--green);border-color:var(--green)}
+.range-buttons{margin:8px 0}.range-buttons button{min-height:37px}
+.custom-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}.custom-dates input{font-size:12px;padding:8px 4px!important}
+.insight-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.insight-kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.insight-kpis>div{padding:11px 9px;background:#eef3ee;border-radius:15px;display:grid;align-content:start;gap:3px;min-width:0}
+.insight-kpis b{font-size:clamp(17px,4vw,24px);line-height:1.2;color:var(--green);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.insight-kpis small{font-size:11px;color:var(--sub);line-height:1.3}
+.backup-nudge{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:12px 2px 0;margin-top:10px;border-top:1px solid var(--line);color:#80562e;font-size:12px;text-align:left;width:100%}
+.backup-status{padding:12px;border-radius:14px;background:#edf3ee;margin:10px 0 14px}.backup-status.due{background:#fbf0df}.backup-status b{font-size:14px}.backup-status p{margin-top:5px}
+.response-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.response-day{border-radius:14px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}
+.response-day b{font-size:24px;line-height:1.12;font-variant-numeric:tabular-nums}.response-day>span{font-size:12px}.response-day small{font-size:10px;color:var(--sub);line-height:1.2}.response-day .flag-text{color:#a34034;font-weight:750;font-size:10px}
+.analysis-bar-row{margin:12px 0 15px}.analysis-bar-row .row{font-size:13px;gap:8px}.analysis-bar-row .row b{font-weight:700;min-width:0;overflow-wrap:anywhere}.analysis-bar-row .row span{white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}
+.analysis-bar{height:9px;background:#e8ede8;border-radius:8px;overflow:hidden;margin:7px 0 5px}.analysis-bar i{display:block;height:100%;background:#529d81;border-radius:8px}
+.analytics-svg{display:block;width:100%;height:auto;margin:10px 0 6px;overflow:visible}.analytics-svg text{font-family:inherit;font-size:10px;fill:var(--sub)}.analytics-svg .data-point{cursor:pointer}
+.two-series{display:grid;grid-template-columns:1fr 1fr;gap:7px}.two-series>div{background:#f0f3ef;padding:10px;border-radius:12px;display:grid;gap:3px}.two-series span{font-size:12px;font-weight:750}.two-series b{font-size:19px}.two-series small{color:var(--sub);font-size:11px}
+.record-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.record-row:last-child{border-bottom:0}
+.record-row b{font-size:14px}.record-row small{display:block;color:var(--sub);font-size:11px;margin-top:3px;overflow-wrap:anywhere}.record-row strong{font-size:17px;white-space:nowrap}
+.volume-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin-top:14px}
+.volume-bars{display:flex;align-items:end;gap:4px;min-height:153px;padding:3px 2px 6px}.volume-column{flex:1;min-width:51px;display:grid;gap:4px;justify-items:center;color:var(--sub);padding:0;font-size:11px;font-variant-numeric:tabular-nums}
+.volume-column small{font-weight:700;font-size:10px}.volume-space{height:100px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #dce3dc}.volume-space i{display:block;width:64%;max-width:30px;min-height:2px;border-radius:5px 5px 2px 2px;background:#398c74}.volume-column>span:last-child{white-space:nowrap}
+.heatmap-svg{height:clamp(320px,52vh,500px)}.heat-zone{stroke:#fff!important;stroke-width:1.8!important}.heat-zone.heat-selected{stroke:#234c42!important;stroke-width:3.5!important}
+.frequency-legend{display:flex;align-items:center;justify-content:center;gap:4px;margin:10px 0;font-size:11px;color:var(--sub)}.frequency-legend i{width:25px;height:14px;border-radius:4px;display:block}
+.data-table-wrap{overflow:auto;max-width:100%;margin-top:10px}.data-table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.data-table td,.data-table th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}.data-table th{color:var(--sub)}
+.report-check{display:flex;align-items:center;gap:9px;margin:15px 0;color:var(--ink);font-size:13px;font-weight:600}.report-check input[type=checkbox]{width:20px!important;height:20px;flex:none;accent-color:var(--green);padding:0}
+.report-preview .report-content{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.report-content h1{font-size:23px;letter-spacing:-.5px}.report-content>p{font-size:12px;margin:5px 0}
+.report-section{margin:18px 0}.report-section h2{font-size:16px;color:var(--green);letter-spacing:0;border-bottom:1px solid var(--line);padding-bottom:5px}
+.report-row{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-bottom:1px solid #e9ece9;break-inside:avoid;overflow-wrap:anywhere}.report-row b{font-size:12px}.report-row span{font-size:12px;white-space:pre-wrap}
+#printReport{display:none}
+@media print{body.report-printing{background:#fff;color:#202b37}body.report-printing #app,body.report-printing #nav,body.report-printing #toast,body.report-printing #import{display:none!important}body.report-printing #printReport{display:block!important;padding:0 5mm}body.report-printing .report-section h2{break-after:avoid}body.report-printing .report-content h1{font-size:24pt}body.report-printing .report-row{font-size:10pt}body.report-printing .report-row b,body.report-printing .report-row span{font-size:10pt}}
+@media(max-width:360px){.insight-tabs button,.range-buttons button{font-size:11px;padding:8px 5px}.insight-kpis>div{padding:9px 6px}.response-day{padding:9px 3px}.response-day b{font-size:20px}.frequency-legend i{width:20px}}
+
 </style></head><body><main id="app"></main><nav class="nav" id="nav"></nav><div id="toast" hidden class="toast"></div><input type="file" id="import" accept="application/json,.json" hidden><script>
 'use strict';
 const $=s=>document.querySelector(s), key='spineJournal.v1', colors=['','#e27c73','#efa58f','#edcc92','#b3d8c8','#63ad91'], heat=['','#ffdb86','#ffb46c','#f68451','#d95238','#b82927'];
 const defaults=()=>({profile:{name:'',weight:0,phase:4,priorSessions:0,priorBest:0,priorDate:new Date().toLocaleDateString('sv-SE')},entries:{},sessions:[]});let state=defaults(),storageOK=true;try{let raw=localStorage.getItem(key);if(raw)state=JSON.parse(raw)}catch(e){storageOK=false}let page=state.profile.weight>0?'home':'settings',draft=null,work=null,bodySide='back',intensity=1,monthCursor=new Date(),weekOffset=0,timer=null,timerEnd=0,additionalIndex=Number.isInteger(state.additionalIndex)?state.additionalIndex:0;const app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=(d,opt)=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',opt||{day:'numeric',month:'short'});const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const today=()=>dateKey();const dayAdd=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};const weekStart=()=>{let d=new Date();return dayAdd(d,-(d.getDay()+6)%7+weekOffset*7)};const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d);function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;return true}catch(e){storageOK=false;return false}}function toast(s){let t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(t._id);t._id=setTimeout(()=>t.hidden=true,3000)}function saved(s){toast(save()?s:'Saved only for this open page — storage unavailable. Export a backup.')}function go(p){page=p;render();window.scrollTo(0,0)}
-const icons={home:'<path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/>',journal:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18m3-13h5m-5 5h5"/>',workout:'<path d="M2 10v4m3-7v10m3-12v14m8-14v14m3-12v10m3-7v4M8 12h8"/>',learn:'<path d="M12 5c-3-3-7-3-10-2v16c4-1 7 0 10 2 3-2 6-3 10-2V3c-3-1-7-1-10 2zm0 0v16"/>'};function nav(){let active=({entry:'journal',body:'journal',month:'journal',session:'workout',milestones:'home',settings:'home',detail:'workout',wholeBody1:'workout',wholeBody2:'workout',additionalDetail:'workout'})[page]||page;$('#nav').innerHTML='<div class="navin">'+Object.keys(icons).map(x=>`<button class="${active===x?'active':''}" onclick="go('${x}')"><i><svg viewBox="0 0 24 24">${icons[x]}</svg></i>${x[0].toUpperCase()+x.slice(1)}</button>`).join('')+'</div>';$('#nav').hidden=['body','entry','session','wholeBody1','wholeBody2','additionalDetail'].includes(page)}
+const icons={home:'<path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/>',journal:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18m3-13h5m-5 5h5"/>',workout:'<path d="M2 10v4m3-7v10m3-12v14m8-14v14m3-12v10m3-7v4M8 12h8"/>',learn:'<path d="M12 5c-3-3-7-3-10-2v16c4-1 7 0 10 2 3-2 6-3 10-2V3c-3-1-7-1-10 2zm0 0v16"/>'};function nav(){let active=({entry:'journal',body:'journal',month:'journal',session:'workout',milestones:'home',settings:'home',detail:'workout',wholeBody1:'workout',wholeBody2:'workout',additionalDetail:'workout',insights:'home'})[page]||page;$('#nav').innerHTML='<div class="navin">'+Object.keys(icons).map(x=>`<button class="${active===x?'active':''}" onclick="go('${x}')"><i><svg viewBox="0 0 24 24">${icons[x]}</svg></i>${x[0].toUpperCase()+x.slice(1)}</button>`).join('')+'</div>';$('#nav').hidden=['body','entry','session','wholeBody1','wholeBody2','additionalDetail'].includes(page)}
 function head(t,s){return `<header class="header"><h1>${t}</h1><p style="margin-top:7px">${s||''}</p></header>`}function back(p){return `<button class="back" aria-label="Back" onclick="go('${p}')">‹</button>`}function stat(a,b){return `<div class="stat"><span>${a}</span><b>${b}</b></div>`}function currentWeight(){let k=Object.keys(state.entries).filter(k=>k<=today()&&+state.entries[k].weight>0).sort().at(-1);return k?+state.entries[k].weight:state.profile.weight;}function bests(){let list=[];if(state.profile.priorBest>0)list.push({date:state.profile.priorDate,kg:+state.profile.priorBest,baseline:true});for(let s of state.sessions){let kg=Math.max(0,...s.sets.filter(x=>x.eligible&&!x.flag&&x.reps>0).map(x=>+x.kg||0));if(kg>0)list.push({date:s.date,kg})}return list.sort((a,b)=>a.date.localeCompare(b.date))}function metrics(){let a=bests(),cut=dateKey(dayAdd(new Date(),-41)),recent=a.filter(x=>x.date>=cut&&x.date<=today()),pb=a.reduce((m,x)=>x.kg>m.kg?x:m,{kg:0,date:''}),kg=Math.max(0,...recent.map(x=>x.kg)),pct=kg/(currentWeight()||1)*100,allpct=pb.kg/(currentWeight()||1)*100;return {a,pb,kg,pct,allpct,count:state.profile.priorSessions+state.sessions.filter(s=>s.type!=='Core Relief').length}}
 function calendar(month=false){let ds=[];if(month){let y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),pad=(first.getDay()+6)%7;ds=Array(pad).fill(null);for(let i=1;i<=new Date(y,m+1,0).getDate();i++)ds.push(new Date(y,m,i))}else{let start=weekStart();ds=Array.from({length:7},(_,i)=>dayAdd(start,i))}return `<div class="${month?'month':'week'}">${['M','T','W','T','F','S','S'].map(x=>`<div class="tiny" style="font-weight:700">${x}</div>`).join('')}${ds.map(d=>{if(!d)return '<div></div>';let k=dateKey(d),e=state.entries[k],ss=state.sessions.filter(x=>x.date===k),marks=(ss.length?'▥':'')+(e?.rest?' ☾':'')+(dayFlag(k)?' ⚑':'')+(e?.note?' ✎':'')+(Object.keys(e?.map||{}).length?' ●':'');return `<button class="day ${k===today()?'today':''}" onclick="openEntry('${k}')" aria-label="${k}"><b style="${e?.pain?'background:'+colors[e.pain]:''}">${d.getDate()}</b><span>${marks}</span></button>`}).join('')}</div>`}function weekCard(log=true){let st=weekStart(),en=dayAdd(st,6),n=Array.from({length:7},(_,i)=>dateKey(dayAdd(st,i))).filter(k=>state.entries[k]).length;return `<section class="card"><div class="row"><div><h3>This week</h3><p class="mini">${fmt(dateKey(st))} – ${fmt(dateKey(en),{day:'numeric',month:'short',year:'numeric'})} · ${n} of 7 days logged</p></div>${log?'<button class="btn nowrap" onclick="openEntry()">＋ Log</button>':''}</div>${calendar()}<div class="row"><button class="iconbtn" onclick="weekOffset--;render()">‹</button><button class="iconbtn" onclick="weekOffset=0;render()">Current week</button><button class="iconbtn" onclick="weekOffset++;render()">›</button></div><div class="divider"></div><div class="legend"><b>PAIN</b> worst ${colors.slice(1).map(c=>`<i class="sw" style="background:${c}"></i>`).join('')} none</div><div class="legend">▥ Workout · ☾ Rest · ⚑ Aggravation · ✎ Note · ● Body map</div></section>`}function milestoneCard(){let m=metrics(),targets=[20,45,100],next=targets.find(x=>m.allpct<x);return `<section class="card"><div class="row"><h2>Spine Resilience<br>Milestones</h2><span class="symbol">⚑</span></div><p style="margin-top:18px">Best lift · last 6 weeks</p><div class="big" style="margin:12px 0">${m.kg} <small>kg</small></div><p style="color:var(--green)">${Math.round(m.pct)}% of your body weight</p><h3 style="margin-top:16px">${targets.filter(x=>m.allpct>=x).length} milestones reached</h3><div class="miles"><div class="track"><b style="width:${Math.min(100,m.pct)}%"></b></div>${targets.map(x=>`<div class="mile" style="left:${x}%"><div class="dot ${m.allpct>=x?'on':''}">${m.allpct>=x?'✓':''}</div>${x}%</div>`).join('')}</div><p>Next milestone</p><h3>${next?next+'% of body weight':'All milestones reached'}</h3><button class="btn soft wide" style="margin-top:18px" onclick="go('milestones')">View your milestones　›</button></section>`}
 
@@ -52,12 +96,11 @@ function aggravationStats(){
 function aggravationCard(){const a=aggravationStats(),max=Math.max(1,...a.months.map(m=>m.total)),recorded=a.months.filter(m=>m.total),first=recorded[0],last=recorded.at(-1), trend=recorded.length<2?'Your training days, month by month.':last.pct<first.pct?'Lower flagged-day rate than your first displayed month.':last.pct>first.pct?'Higher flagged-day rate than your first displayed month.':'Flagged-day rate unchanged since your first displayed month.';
 return `<section class="card ag-card" id="aggravation-card"><div class="eyebrow">Aggravation</div><h2>Your sessions, month by month</h2><p class="mini">${trend}</p><div class="ag-bars" role="group" aria-label="Aggravation by training day, last six calendar months">${a.months.map((m,i)=>{const h=m.total/max*112,info=m.total?`${m.longLabel}: ${m.flagged} flagged, ${m.clear} clear of ${m.total} training days (${m.pct}%)`:`${m.longLabel}: no training days logged`;return `<button class="ag-col" data-info="${esc(info)}" aria-label="${esc(info)}" onclick="document.getElementById('ag-month-detail').textContent=this.dataset.info"><span class="ag-pct">${m.pct===null?'—':m.pct+'%'}</span><span class="ag-barspace">${m.total?`<span class="ag-bar ${i===5?'current':''}" style="height:${h}px"><span class="ag-flag" style="height:${m.flagged/m.total*100}%"></span><span class="ag-clear" style="height:${m.clear/m.total*100}%"></span></span>`:'<span class="ag-empty"></span>'}</span><span class="ag-month">${m.label}</span><span class="ag-count">${m.total}d</span></button>`}).join('')}</div><div class="ag-legend"><span><i class="ag-clear"></i>Aggravation-free</span><span><i class="ag-flag"></i>Aggravation flagged</span></div><div class="ag-detail" id="ag-month-detail" aria-live="polite">Tap a month to see its training-day counts.</div><div class="divider"></div><div class="ag-kpis"><div><b>${a.total?a.clear+' of '+a.total:'—'}</b><small>Sessions clear</small></div><div><b>${a.total?a.longest+' sessions':'—'}</b><small>Longest clear run</small></div><div><b>${a.total?a.run+' sessions':'—'}</b><small>Since your last flag</small></div><div><b>${a.rate===null?'—':a.rate.toFixed(1)+' a week'}</b><small>Training rate</small></div></div><p class="ag-foot">Bars count unique training days over the last 6 calendar months. One flagged set marks the entire day; journal flags count too. Counters use all individually logged workouts (excluding Core Relief); all sessions on a flagged day are flagged. Training rate runs from the first logged workout to today (minimum one week). Previous starting totals are excluded because their dates and flags are unknown.</p></section>`}
 function noteTimestamp(s){if(typeof s.savedAt==='string'&&Number.isFinite(Date.parse(s.savedAt)))return new Date(s.savedAt);return null}
-function workoutNotes(){const notes=state.sessions.filter(s=>typeof s.note==='string'&&s.note.trim()).slice().sort((a,b)=>b.date.localeCompare(a.date)||(noteTimestamp(b)?.getTime()||0)-(noteTimestamp(a)?.getTime()||0)||state.sessions.indexOf(b)-state.sessions.indexOf(a));return `<section class="card" id="workout-notes"><div class="eyebrow">Training journal</div><h2 style="margin:7px 0 5px">Workout notes</h2><p class="mini" style="margin-bottom:12px">Notes from Rate your session · newest first</p>${notes.length?notes.map(s=>{let flag=dayFlag(s.date),t=noteTimestamp(s),time=t?t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'Time not recorded',savedDate=t?dateKey(t):null;return `<article class="note-record ${flag?'flagged':''}">${flag?'<span class="note-flag">⚑ Aggravation day</span>':''}<div class="note-title">${esc(s.type)}${[3,4].includes(s.phase)?' · Phase '+s.phase:''}</div><div class="note-meta">${fmt(s.date,{day:'numeric',month:'short',year:'numeric'})} · ${savedDate&&savedDate!==s.date?'Saved '+fmt(savedDate,{day:'numeric',month:'short',year:'numeric'})+' · ':''}${esc(time)}${s.rpe?' · RPE '+esc(s.rpe)+'/10':''}</div><p>${esc(s.note)}</p></article>`}).join(''):'<p class="empty">No workout notes yet. Add a note in Rate your session and save the workout.</p>'}</section>`}
 
-function home(){return `<header class="header"><div class="row"><div><div class="eyebrow">${esc(fmt(today(),{weekday:'long',day:'numeric',month:'long'}))}</div><p style="font-size:19px;margin-top:8px">${new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening'},</p><h1>${esc(state.profile.name)}</h1></div><button class="symbol" aria-label="Profile settings" onclick="go('settings')">⚙</button></div><div class="phase">${[1,2,3,4].map(x=>`<div><i style="opacity:${x>state.profile.phase?0.4:1}"></i>Phase ${x}</div>`).join('')}</div></header>${milestoneCard()}${progressByType(metrics(),true)}${weekCard()}<section class="card"><button class="exercise" onclick="go('workout')"><span class="symbol">▥</span><span class="desc"><span class="eyebrow">Phase ${state.profile.phase} · Workout</span><h3>Today's workout${state.sessions.some(s=>s.date===today())?' · logged':''}</h3></span><b class="check">${state.sessions.some(s=>s.date===today())?'✓':'›'}</b></button></section>${aggravationCard()}`}
-function bodyHistory(){let rows=Object.entries(state.entries).filter(([k,v])=>v.weight!==undefined&&v.weight!==''||v.walking!==undefined&&v.walking!==''||v.sleep!==undefined&&v.sleep!==''||(v.symptoms||[]).length).sort((a,b)=>b[0].localeCompare(a[0]));return `<section class="card"><h3>Body information</h3><p class="mini" style="margin:6px 0 10px">Latest weight: ${currentWeight()||'—'} kg · recent daily records</p>${rows.length?rows.slice(0,7).map(([k,v])=>`<button class="exercise" onclick="openEntry('${k}')"><span class="desc"><b>${fmt(k)}</b><p>${[v.weight!==''&&v.weight!=null?v.weight+' kg':'',v.walking!==''&&v.walking!=null?v.walking+' min walk':'',v.sleep!==''&&v.sleep!=null?v.sleep+' h sleep':'',...(v.symptoms||[])].filter(Boolean).map(esc).join(' · ')}</p></span>›</button>`).join(''):'<p>No daily body measurements yet.</p>'}</section>`}function journal(){let prefix=today().slice(0,7),e=Object.entries(state.entries).filter(([k])=>k.startsWith(prefix)),s=state.sessions.filter(x=>x.date.startsWith(prefix));return `<div class="row">${head('Your journal','Your week and month at a glance.')}<button class="btn nowrap" onclick="openEntry()">＋ Log today</button></div>${weekCard(false)}${bodyHistory()}<section class="card"><button class="exercise" onclick="go('month')"><span class="symbol">▦</span><span class="desc"><h3>View your month</h3><p>${fmt(today(),{month:'long',year:'numeric'})} · ${e.length} days logged</p></span>›</button>${stat('Entries logged',e.length)}${stat('Workouts logged',s.length)}${stat('Aggravation flagged',new Set([...e.filter(([,v])=>v.aggravation).map(([k])=>k),...s.filter(sessionFlag).map(x=>x.date)]).size)}${stat('Core Relief routines',e.reduce((a,[,v])=>a+(+v.relief||0),0))}</section><section class="card"><button class="exercise" onclick="go('settings')"><span class="symbol">✳</span><span class="desc"><span class="eyebrow">Spine resilience profile</span><h3>View your profile</h3></span>›</button></section>`}
+function home(){return `<header class="header"><div class="row"><div><div class="eyebrow">${esc(fmt(today(),{weekday:'long',day:'numeric',month:'long'}))}</div><p style="font-size:19px;margin-top:8px">${new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening'},</p><h1>${esc(state.profile.name)}</h1></div><button class="symbol" aria-label="Profile settings" onclick="go('settings')">⚙</button></div><div class="phase">${[1,2,3,4].map(x=>`<div><i style="opacity:${x>state.profile.phase?0.4:1}"></i>Phase ${x}</div>`).join('')}</div></header>${milestoneCard()}${progressByType(metrics(),true)}${insightsHomeCard()}${weekCard()}<section class="card"><button class="exercise" onclick="go('workout')"><span class="symbol">▥</span><span class="desc"><span class="eyebrow">Phase ${state.profile.phase} · Workout</span><h3>Today's workout${state.sessions.some(s=>s.date===today())?' · logged':''}</h3></span><b class="check">${state.sessions.some(s=>s.date===today())?'✓':'›'}</b></button></section>${aggravationCard()}`}
+function bodyHistory(){let rows=Object.entries(state.entries).filter(([k,v])=>v.weight!==undefined&&v.weight!==''||v.walking!==undefined&&v.walking!==''||v.sleep!==undefined&&v.sleep!==''||(v.symptoms||[]).length).sort((a,b)=>b[0].localeCompare(a[0]));return `<section class="card"><h3>Body information</h3><p class="mini" style="margin:6px 0 10px">Latest weight: ${currentWeight()||'—'} kg · recent daily records</p>${rows.length?rows.slice(0,7).map(([k,v])=>`<button class="exercise" onclick="openEntry('${k}')"><span class="desc"><b>${fmt(k)}</b><p>${[v.weight!==''&&v.weight!=null?v.weight+' kg':'',v.walking!==''&&v.walking!=null?v.walking+' min walk':'',v.sleep!==''&&v.sleep!=null?v.sleep+' h sleep':'',].filter(Boolean).map(esc).join(' · ')}</p>${selectedTags(v).length?`<span class="symptom-chips">${symptomChips(v)}</span>`:''}</span>›</button>`).join(''):'<p>No daily body measurements yet.</p>'}</section>`}function journal(){let prefix=today().slice(0,7),e=Object.entries(state.entries).filter(([k])=>k.startsWith(prefix)),s=state.sessions.filter(x=>x.date.startsWith(prefix));return `<div class="row">${head('Your journal','Your week and month at a glance.')}<button class="btn nowrap" onclick="openEntry()">＋ Log today</button></div>${weekCard(false)}${bodyHistory()}<section class="card"><button class="exercise" onclick="go('month')"><span class="symbol">▦</span><span class="desc"><h3>View your month</h3><p>${fmt(today(),{month:'long',year:'numeric'})} · ${e.length} days logged</p></span>›</button>${stat('Entries logged',e.length)}${stat('Workouts logged',s.length)}${stat('Aggravation flagged',new Set([...e.filter(([,v])=>v.aggravation).map(([k])=>k),...s.filter(sessionFlag).map(x=>x.date)]).size)}${stat('Core Relief routines',e.reduce((a,[,v])=>a+(+v.relief||0),0))}</section><section class="card"><button class="exercise" onclick="go('settings')"><span class="symbol">✳</span><span class="desc"><span class="eyebrow">Spine resilience profile</span><h3>View your profile</h3></span>›</button></section>`}
 function openEntry(k=today()){if(!validDate(k)||k>today()){toast('Future dates cannot be logged.');return;}draft=JSON.parse(JSON.stringify(state.entries[k]||{pain:0,relief:0,rest:false,aggravation:false,note:'',map:{},weight:'',walking:'',sleep:'',symptoms:[]}));draft.date=k;lastBodyRegion='';go('entry')}
-function entry(){let sessions=state.sessions.filter(x=>x.date===draft.date);return `${head("Daily entry",fmt(draft.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}<div class="card"><h3>Compared to your worst, how is your back today?</h3><div class="choices">${['Worst','Bad','Manage','Good','None'].map((x,i)=>`<button class="choice ${draft.pain===i+1?'active':''}" onclick="draft.pain=${i+1};render()"><span class="circle" style="background:${colors[i+1]}"></span>${i+1}<small>${x}</small></button>`).join('')}</div><h3>Where are your symptoms today?</h3><button class="exercise" onclick="go('body')"><span class="symbol">♙</span><span class="desc"><h3>Body map</h3><p>${Object.keys(draft.map).length} marked regions · tap to edit</p></span>›</button><div class="divider"></div><h3>How many Core Relief routines?</h3><div class="choices">${[0,1,2,3,4].map(x=>`<button class="choice ${draft.relief===x?'active':''}" onclick="draft.relief=${x};render()">${x===4?'4+':x}</button>`).join('')}</div><h3>Was today a rest day?</h3><button class="pill ${draft.rest?'active':''}" style="margin:9px 0 16px" onclick="draft.rest=!draft.rest;render()">☾ Rest day ${draft.rest?'✓':''}</button><h3>Any aggravation?</h3><button class="pill ${draft.aggravation?'active':''}" style="margin:9px 0 16px" onclick="draft.aggravation=!draft.aggravation;render()">⚑ Aggravation ${draft.aggravation?'✓':''}</button>${workoutFlagOnDay(draft.date)?'<div class="auto-flag">⚑ Aggravation recorded automatically from a workout on this day.</div>':''}<div class="divider"></div><h3>Daily body information <span class="tiny">(optional)</span></h3><div class="field"><label>Body weight (kg)</label><input type="number" min="1" max="500" step="0.1" inputmode="decimal" value="${esc(draft.weight??'')}" placeholder="Not recorded" oninput="draft.weight=this.value"></div><div class="field"><label>Walking (minutes)</label><input type="number" min="0" max="1440" inputmode="numeric" value="${esc(draft.walking??'')}" placeholder="Not recorded" oninput="draft.walking=this.value"></div><div class="field"><label>Sleep (hours)</label><input type="number" min="0" max="24" step="0.1" inputmode="decimal" value="${esc(draft.sleep??'')}" placeholder="Not recorded" oninput="draft.sleep=this.value"></div><h3 style="margin-top:12px">Symptom type</h3><div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px">${['Aching','Burning','Tingling','Numbness','Electric shock','Stiffness','Weakness'].map(v=>`<button class="pill ${(draft.symptoms||[]).includes(v)?'active':''}" onclick="toggleSymptom('${v}')">${v}</button>`).join('')}</div><h3>Anything worth noting?</h3><textarea style="margin-top:8px" maxlength="1000" placeholder="Notes, symptoms, triggers…" oninput="draft.note=this.value">${esc(draft.note)}</textarea>${sessions.length?'<div class="divider"><\/div><h3>Workouts on this day</h3>'+sessions.map(s=>`<button class="exercise" onclick="showSession('${s.id}')">${esc(s.type)} · ${s.sets.length} sets　›</button>`).join(''):''}<div class="actionrow"><button class="btn ghost" onclick="go('journal')">Discard</button><button class="btn" onclick="saveEntry()">Save entry</button></div>${state.entries[draft.date]?'<button class="iconbtn warn" onclick="deleteEntry()">Delete saved entry</button>':''}</div>`}function toggleSymptom(v){draft.symptoms=draft.symptoms||[];draft.symptoms=draft.symptoms.includes(v)?draft.symptoms.filter(x=>x!==v):[...draft.symptoms,v];render()}function saveEntry(){for(let [k,min,max] of [['weight',1,500],['walking',0,1440],['sleep',0,24]]){let v=draft[k];if(v!==undefined&&v!==''&&(!Number.isFinite(+v)||+v<min||+v>max)){toast('Check '+k+' value.');return}draft[k]=v===undefined||v===''?'':+v;}if(!draft.pain){toast('Choose a pain rating first.');return}let {date,...data}=draft;state.entries[date]=data;saved('Entry saved');go('journal')}function deleteEntry(){if(confirm('Delete this daily entry?')){delete state.entries[draft.date];saved('Entry deleted');go('journal')}}
+function entry(){let sessions=state.sessions.filter(x=>x.date===draft.date);return `${head("Daily entry",fmt(draft.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}<div class="card"><h3>Compared to your worst, how is your back today?</h3><div class="choices">${['Worst','Bad','Manage','Good','None'].map((x,i)=>`<button class="choice ${draft.pain===i+1?'active':''}" onclick="draft.pain=${i+1};render()"><span class="circle" style="background:${colors[i+1]}"></span>${i+1}<small>${x}</small></button>`).join('')}</div><h3>Where are your symptoms today?</h3><button class="exercise" onclick="go('body')"><span class="symbol">♙</span><span class="desc"><h3>Body map</h3><p>${Object.keys(draft.map).length} marked regions · tap to edit</p></span>›</button><div class="divider"></div><h3>How many Core Relief routines?</h3><div class="choices">${[0,1,2,3,4].map(x=>`<button class="choice ${draft.relief===x?'active':''}" onclick="draft.relief=${x};render()">${x===4?'4+':x}</button>`).join('')}</div><h3>Was today a rest day?</h3><button class="pill ${draft.rest?'active':''}" style="margin:9px 0 16px" onclick="draft.rest=!draft.rest;render()">☾ Rest day ${draft.rest?'✓':''}</button><h3>Any aggravation?</h3><button class="pill ${draft.aggravation?'active':''}" style="margin:9px 0 16px" onclick="draft.aggravation=!draft.aggravation;render()">⚑ Aggravation ${draft.aggravation?'✓':''}</button>${workoutFlagOnDay(draft.date)?'<div class="auto-flag">⚑ Aggravation recorded automatically from a workout on this day.</div>':''}<div class="divider"></div><h3>Daily body information <span class="tiny">(optional)</span></h3><div class="field"><label>Body weight (kg)</label><input type="number" min="1" max="500" step="0.1" inputmode="decimal" value="${esc(draft.weight??'')}" placeholder="Not recorded" oninput="draft.weight=this.value"></div><div class="field"><label>Walking (minutes)</label><input type="number" min="0" max="1440" inputmode="numeric" value="${esc(draft.walking??'')}" placeholder="Not recorded" oninput="draft.walking=this.value"></div><div class="field"><label>Sleep (hours)</label><input type="number" min="0" max="24" step="0.1" inputmode="decimal" value="${esc(draft.sleep??'')}" placeholder="Not recorded" oninput="draft.sleep=this.value"></div><h3 style="margin-top:12px">Symptom tags</h3><p class="tiny" style="margin-top:4px">Select a side and any symptom types.</p><div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px">${allSymptomTags.map(v=>`<button class="pill ${(draft.symptoms||[]).includes(v)?'active':''}" aria-pressed="${(draft.symptoms||[]).includes(v)}" onclick="toggleSymptom('${v}')">${v}</button>`).join('')}</div>${symptomSeverityFields()}<h3>Anything worth noting?</h3><textarea style="margin-top:8px" maxlength="1000" placeholder="Notes, symptoms, triggers…" oninput="draft.note=this.value">${esc(draft.note)}</textarea>${sessions.length?'<div class="divider"><\/div><h3>Workouts on this day</h3>'+sessions.map(s=>`<button class="exercise" onclick="showSession('${s.id}')">${esc(s.type)} · ${s.sets.length} sets　›</button>`).join(''):''}<div class="actionrow"><button class="btn ghost" onclick="go('journal')">Discard</button><button class="btn" onclick="saveEntry()">Save entry</button></div>${state.entries[draft.date]?'<button class="iconbtn warn" onclick="deleteEntry()">Delete saved entry</button>':''}</div>`}function toggleSymptom(v){draft.symptoms=draft.symptoms||[];draft.symptoms=draft.symptoms.includes(v)?draft.symptoms.filter(x=>x!==v):[...draft.symptoms,v];sanitizeIntensity(draft);renderAtScroll()}function saveEntry(){for(let [k,min,max] of [['weight',1,500],['walking',0,1440],['sleep',0,24]]){let v=draft[k];if(v!==undefined&&v!==''&&(!Number.isFinite(+v)||+v<min||+v>max)){toast('Check '+k+' value.');return}draft[k]=v===undefined||v===''?'':+v;}if(!draft.pain){toast('Choose a pain rating first.');return}sanitizeIntensity(draft);let {date,...data}=draft;state.entries[date]=data;saved('Entry saved');go('journal')}function deleteEntry(){if(confirm('Delete this daily entry?')){delete state.entries[draft.date];saved('Entry deleted');go('journal')}}
 const torso=[['head','Head','M103 18 Q125 4 147 18 Q161 29 158 51 Q157 73 145 82 L105 82 Q93 73 92 51 Q89 29 103 18Z'],['neck','Neck','M108 79 L142 79 L149 101 L101 101Z'],['centerUpper','Upper spine / chest center','M117 101 L133 101 L133 166 L117 166Z'],['centerMid','Mid spine / abdomen center','M117 168 L133 168 L133 205 L117 205Z'],['centerLow','Lumbar / lower abdomen center','M117 207 L133 207 L135 245 L115 245Z'],['pelvis','Sacrum / pelvis','M115 247 L135 247 L144 267 L125 282 L106 267Z']];const half=[['shoulder','Shoulder','M100 101 Q75 98 63 115 Q55 130 61 151 L82 149 L99 126Z'],['upper','Upper back / chest','M102 103 L115 102 L115 165 L83 158 L81 145Z'],['middle','Mid back / abdomen','M83 160 L115 168 L115 205 L82 200Z'],['lower','Lower back / abdomen','M82 202 L115 207 L113 245 Q101 228 80 230Z'],['hip','Hip','M80 232 Q99 228 113 247 L106 266 L77 263Z'],['glute','Glute / upper hip','M77 265 L106 268 L124 284 Q119 302 94 304 Q75 300 75 282Z'],['upperarm','Upper arm','M60 153 L81 151 L86 167 L69 208 L48 200Z'],['forearm','Forearm','M47 202 L69 210 L54 267 L36 260Z'],['hand','Hand','M36 262 L53 269 Q53 286 45 298 L39 296 L36 281 L31 299 L24 296 L26 279 L20 286 L16 282 Q21 269 36 262Z'],['thighOuter','Outer thigh','M76 299 L93 306 L98 371 L88 389 L77 384 Q65 337 76 299Z'],['thighInner','Inner thigh','M95 306 Q114 304 124 286 L119 352 L108 387 L99 371Z'],['knee','Knee','M89 389 L99 373 L108 389 L108 410 Q97 423 82 411 L78 388Z'],['calfOuter','Outer calf / shin','M81 413 L95 420 L92 460 L100 490 L89 492 Q70 451 81 413Z'],['calfInner','Inner calf / shin','M97 420 L108 413 Q119 448 106 491 L101 490 L94 460Z'],['ankle','Ankle','M89 494 L106 493 L108 510 L88 510Z'],['foot','Foot / toes','M88 512 L108 512 Q113 527 106 539 Q91 545 79 538 Q72 533 88 512Z']];
 
 // All visible anatomical segments are also the actual interactive SVG paths.
@@ -475,7 +518,479 @@ function typedChart(rows,cut,end){let data=rows.filter(p=>p.date>=cut&&p.date<=e
 let ticks=Array.from({length:tickCount+1},(_,i)=>Math.round(span*i/tickCount)).map((n,i)=>`<line x1="${X(dateAt(n))}" x2="${X(dateAt(n))}" y1="${B}" y2="${B+4}" stroke="#929c9e"/><text x="${X(dateAt(n))}" y="${B+17}" text-anchor="${i===0?'start':i===tickCount?'end':'middle'}">${fmt(dateAt(n),span>90&&chartMode==='fit'?{month:'short',year:'2-digit'}:{day:'numeric',month:'short'})}</text>`);let line=`<polyline points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="#c3c9c5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`;let points=pts.map(p=>{let t=liftTypes.find(t=>t.key===p.key),isLast=latest.some(z=>z.i===p.i),name=`${t.label} · ${kgText(p.kg)} kg · ${fmt(p.date)}${p.flag?' · aggravation flagged':''}`;return `<g class="data-point" role="button" tabindex="0" aria-label="${esc(name)}" onclick="pointInfo(${p.i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pointInfo(${p.i})}"><title>${esc(name)}</title>${liftShape(t,p.x,p.y,isLast?5.9:4.3,'stroke="white" stroke-width=".9"')}${p.flag?`<circle cx="${p.x}" cy="${p.y}" r="7" fill="none" stroke="#c04a39" stroke-width="1.2"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="8" fill="transparent"/></g>`}).join('');let tags=labels.map(p=>`<path d="M${p.x+5} ${p.y} L${R+5} ${p.y} L${R+11} ${p.ly}" stroke="${p.t.color}" stroke-width=".9" fill="none" opacity=".8"/><rect x="${R+11}" y="${p.ly-15}" width="98" height="31" rx="6" fill="${p.t.tint}" stroke="${p.t.color}" stroke-width=".6"/><text class="callout-name" x="${R+17}" y="${p.ly-3}">${p.t.label}</text><text class="callout-kg" x="${R+17}" y="${p.ly+10}">${kgText(p.kg)} kg${p.flag?' ⚑':''}</text>`).join('');return `<div class="chart-scroll" id="progressChartScroll" tabindex="0" role="region" aria-label="Workout history chart"><svg class="typedchart" viewBox="0 0 ${chartWidth} 235" ${chartMode==='scroll'?`style="min-width:${chartWidth}px"`:''} role="group" aria-label="Workout progress by type from ${cut} to ${end}"><text x="5" y="9">kg</text>${grid.join('')}<path d="M${L} ${T}V${B}H${R}" fill="none" stroke="#929c9e" stroke-width=".9"/>${ticks.join('')}${line}${tags}${points}</svg></div><p class="pointdetail" id="pointdetail" aria-live="polite">Tap a point to see its date and weight.</p>`}
 function progressByType(m,compact=false){let {rows,unknown}=typedLifts(),{cut,end}=progressWindow(rows);return `<section class="card progress-card">${compact?'':`<div class="progress-summary"><div><p class="tiny">Best lift · last 6 weeks</p><div class="big progress-weight">${m.kg}<small> kg</small></div><p style="color:var(--green)">${Math.round(m.pct)}% body weight</p><div class="track"><b style="width:${Math.max(0,Math.min(100,m.pct))}%"></b></div></div><div style="text-align:right"><p class="tiny">Body weight</p><h3>${currentWeight()||'—'} kg</h3></div></div><div class="divider"></div>`}<h3 class="progress-heading">Workout progress by type</h3><p class="tiny chart-range">${fmt(cut,{day:'numeric',month:'short',year:'numeric'})} – ${fmt(end,{day:'numeric',month:'short',year:'numeric'})}<br>History expands with your records · up to 1 year</p>${rows.some(p=>p.date>=cut&&p.date<=end)?`<div class="chart-views" role="group" aria-label="Chart view"><button type="button" class="${chartMode==='fit'?'active':''}" aria-pressed="${chartMode==='fit'}" onclick="setChartMode('fit')">Full history</button><button type="button" class="${chartMode==='scroll'?'active':''}" aria-pressed="${chartMode==='scroll'}" onclick="setChartMode('scroll')">Scrollable detail</button></div>`:''}${typedChart(rows,cut,end)}${chartMode==='scroll'&&rows.some(p=>p.date>=cut&&p.date<=end)?'<p class="tiny">Swipe sideways to see earlier sessions.</p>':''}<div class="typedlegend">${liftTypes.map(t=>`<span>${markerIcon(t)}${t.label}</span>`).join('')}</div><div class="divider"></div><div class="eyebrow">Latest by type</div><div class="latest-list">${liftTypes.map(t=>{let p=rows.filter(p=>p.key===t.key).at(-1);return `<div class="latest-row">${markerIcon(t)}<div class="latest-label">${t.label}<small>${p?fmt(p.date,{day:'numeric',month:'short',year:'numeric'})+(p.date<cut?' · outside chart range':''):'No recorded session'}</small>${p?.flag?'<small class="latest-flag">⚑ Aggravation flagged</small>':''}</div><div class="latest-value">${p?kgText(p.kg)+' kg':'—'}</div></div>`}).join('')}</div><p class="progress-foot">Each point shows the highest recorded weight of the main exercise in one completed session, including flagged sets. The latest list uses all dated sessions, not personal records. The overall best lift above keeps its existing pain-unflagged calculation.</p>${unknown?`<p class="progress-foot">${unknown} older session${unknown===1?' has':'s have'} no recorded phase and cannot be classified.</p>`:''}</section>`}
 function milestones(){let m=metrics();return `${back('home')}${head('Spine Resilience Milestones','Your milestone journey — updated from your logged sets')}${progressByType(m)}<section class="card">${[20,45,100].map(x=>{let r=m.a.find(a=>a.kg>=x*(currentWeight()||1)/100);return stat(`${r?'●':'○'} ${x}% (${+(x*(currentWeight()||1)/100).toFixed(1)} kg BW)`,r?(r.baseline?'Baseline reached':'Reached '+fmt(r.date)):'Not reached')}).join('')}</section><section class="card"><div class="eyebrow">Your phase</div>${stat('Current phase','Phase '+state.profile.phase)}${stat('Last personal best',m.pb.kg?`${m.pb.kg} kg · ${fmt(m.pb.date)}`:'—')}${stat('Workouts since',m.pb.date?state.sessions.filter(s=>s.date>m.pb.date).length+' sessions':'—')}<p class="tiny">Milestones are tracking metrics, not medical clearance or a recommendation to increase weight. This version counts pain-unflagged loaded exercise sets with recorded reps.</p></section>`}function month(){let m=monthCursor.toLocaleDateString('en-GB',{month:'long',year:'numeric'}),prefix=dateKey(monthCursor).slice(0,7);return `${back('journal')}${head('Monthly journal','Tap a date to view or log an entry.')}<section class="card"><div class="row"><button class="iconbtn" onclick="shiftMonth(-1)">‹</button><h3>${m}</h3><button class="iconbtn" onclick="shiftMonth(1)">›</button></div>${calendar(true)}<div class="divider"></div>${stat('Days logged',Object.keys(state.entries).filter(k=>k.startsWith(prefix)).length)}${stat('Workouts',state.sessions.filter(s=>s.date.startsWith(prefix)).length)}</section>`}function shiftMonth(n){monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+n,1);render()}
-function settings(){let p=state.profile;return `${back('home')}${head('Your profile',p.weight>0?'Settings & local data':'First setup · enter your starting values')}<section class="card"><div class="field"><label>Name</label><input id="pn" value="${esc(p.name)}"></div><div class="field"><label>Body weight (kg)</label><input id="pw" type="number" min="1" max="500" step="0.1" value="${p.weight}"></div><div class="field"><label>Phase</label><select id="pp">${[1,2,3,4].map(x=>`<option ${x===p.phase?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Previous sessions (starting count)</label><input id="ps" type="number" min="0" step="1" value="${p.priorSessions}"></div><div class="field"><label>Previous best lift (kg)</label><input id="pb" type="number" min="0" step="0.1" value="${p.priorBest}"></div><div class="field"><label>Previous best date</label><input id="pd" type="date" value="${p.priorDate}"></div><p class="tiny" style="margin:12px 0">Enter your own starting values on this device. Previous totals do not create individual historical records.</p><button class="btn wide" onclick="saveProfile()">Save profile</button></section><section class="card"><h3>Data & backup</h3><p class="mini" style="margin:8px 0 14px">Your records stay in this app’s local storage. No account, no tracking, and no data uploads. Local storage can be lost if you remove the app or clear website data. Export regular backups to Files (iCloud Drive if desired).</p><div class="stack"><button class="btn soft" onclick="exportData()">Export JSON backup</button><button class="btn ghost" onclick="$('#import').click()">Import JSON backup</button><button class="btn ghost" onclick="exportCSV()">Export journal / sets CSV</button></div></section>`}function saveProfile(){let p={name:$('#pn').value.trim()||'User',weight:+$('#pw').value,phase:+$('#pp').value,priorSessions:+$('#ps').value,priorBest:+$('#pb').value,priorDate:$('#pd').value};if(!Number.isFinite(p.weight)||p.weight<=0||p.weight>500||!Number.isInteger(p.priorSessions)||p.priorSessions<0||!Number.isFinite(p.priorBest)||p.priorBest<0||!validDate(p.priorDate)){toast('Check profile values.');return}if(p.phase!==state.profile.phase)delete state.workoutPhase;state.profile=p;saved('Profile saved');go('home')}function download(name,data,type){let b=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}async function exportData(){let name='spine-journal-'+today()+'.json',data=JSON.stringify(state,null,2),file=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Spine Journal backup'});return}catch(e){if(e.name==='AbortError')return}}download(name,data,'application/json')}function exportCSV(){let rows=[['date','kind','pain_rating_1_worst_5_none','relief','rest','aggravation','note','body_map','workout','exercise','kg','reps','depth','flag','rpe','left_reps','right_reps','variation','equipment','status','body_weight_kg','walking_minutes','sleep_hours','symptom_types','workout_phase','workout_saved_at','day_aggravation','circuit_round']];for(let [k,e] of Object.entries(state.entries)){let r=[k,'journal',e.pain,e.relief,e.rest,e.aggravation,e.note,JSON.stringify(e.map)];while(r.length<20)r.push('');r.push(e.weight??'',e.walking??'',e.sleep??'',(e.symptoms||[]).join('; '),'','',dayFlag(k));rows.push(r);}for(let s of state.sessions){for(let x of s.sets.length?s.sets:[{}])rows.push([s.date,'workout','','','','',s.note,'',s.type,x.name,x.kg,x.reps,x.depth,x.flag,s.rpe,x.left,x.right,x.variation,x.equipment,x.status,'','','','',s.phase??'',s.savedAt??'',dayFlag(s.date),x.round??''])}let csv=rows.map(r=>r.map(x=>{let v=String(x??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');download('spine-journal-'+today()+'.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
+function settings(){let p=state.profile;return `${back('home')}${head('Your profile',p.weight>0?'Settings & local data':'First setup · enter your starting values')}<section class="card"><div class="field"><label>Name</label><input id="pn" value="${esc(p.name)}"></div><div class="field"><label>Body weight (kg)</label><input id="pw" type="number" min="1" max="500" step="0.1" value="${p.weight}"></div><div class="field"><label>Phase</label><select id="pp">${[1,2,3,4].map(x=>`<option ${x===p.phase?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Previous sessions (starting count)</label><input id="ps" type="number" min="0" step="1" value="${p.priorSessions}"></div><div class="field"><label>Previous best lift (kg)</label><input id="pb" type="number" min="0" step="0.1" value="${p.priorBest}"></div><div class="field"><label>Previous best date</label><input id="pd" type="date" value="${p.priorDate}"></div><p class="tiny" style="margin:12px 0">Enter your own starting values on this device. Previous totals do not create individual historical records.</p><button class="btn wide" onclick="saveProfile()">Save profile</button></section><section class="card"><h3>Data & backup</h3><p class="mini" style="margin:8px 0 14px">Your records stay in this app’s local storage. No account, no tracking, and no data uploads. Local storage can be lost if you remove the app or clear website data. Export regular backups to Files (iCloud Drive if desired).</p>${backupStatusCard()}<div class="stack"><button class="btn soft" onclick="exportData()">Export JSON backup</button><button class="btn ghost" onclick="$('#import').click()">Import JSON backup</button><button class="btn ghost" onclick="exportCSV()">Export journal / sets CSV</button></div></section>`}function saveProfile(){let p={name:$('#pn').value.trim()||'User',weight:+$('#pw').value,phase:+$('#pp').value,priorSessions:+$('#ps').value,priorBest:+$('#pb').value,priorDate:$('#pd').value};if(!Number.isFinite(p.weight)||p.weight<=0||p.weight>500||!Number.isInteger(p.priorSessions)||p.priorSessions<0||!Number.isFinite(p.priorBest)||p.priorBest<0||!validDate(p.priorDate)){toast('Check profile values.');return}if(p.phase!==state.profile.phase)delete state.workoutPhase;state.profile=p;saved('Profile saved');go('home')}function download(name,data,type){let b=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}async function exportData(){const stamp=new Date().toISOString(),name='spine-journal-'+today()+'.json',data=JSON.stringify({...state,lastBackupAt:stamp},null,2);if(typeof File==='function'&&navigator.canShare&&navigator.share){const file=new File([data],name,{type:'application/json'});if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Spine Journal backup'});markBackupExport(stamp);return}catch(e){if(e.name==='AbortError')return}}}download(name,data,'application/json');markBackupExport(stamp)}function exportCSV(){let rows=[['date','kind','pain_rating_1_worst_5_none','relief','rest','aggravation','note','body_map','workout','exercise','kg','reps','depth','flag','rpe','left_reps','right_reps','variation','equipment','status','body_weight_kg','walking_minutes','sleep_hours','symptom_types','workout_phase','workout_saved_at','day_aggravation','circuit_round','symptom_intensity_1_mild_5_severe']];for(let [k,e] of Object.entries(state.entries)){let r=[k,'journal',e.pain,e.relief,e.rest,e.aggravation,e.note,JSON.stringify(e.map)];while(r.length<20)r.push('');r.push(e.weight??'',e.walking??'',e.sleep??'',selectedTags(e).join('; '),'','',dayFlag(k),'',JSON.stringify(e.symptomIntensity||{}));rows.push(r);}for(let s of state.sessions){for(let x of s.sets.length?s.sets:[{}])rows.push([s.date,'workout','','','','',s.note,'',s.type,x.name,x.kg,x.reps,x.depth,x.flag,s.rpe,x.left,x.right,x.variation,x.equipment,x.status,'','','','',s.phase??'',s.savedAt??'',dayFlag(s.date),x.round??'',''])}let csv=rows.map(r=>r.map(x=>{let v=String(x??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');download('spine-journal-'+today()+'.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 $('#import').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;let x=JSON.parse(await file.text());if(!x.profile||!x.entries||!Array.isArray(x.sessions)||!Number.isFinite(x.profile.weight)||x.profile.weight<=0||!Number.isInteger(x.profile.priorSessions)||x.profile.priorSessions<0||!Number.isFinite(x.profile.priorBest)||!validDate(x.profile.priorDate)||!Object.entries(x.entries).every(([k,v])=>validDate(k)&&v&&v.map&&Number.isInteger(v.pain)&&v.pain>=1&&v.pain<=5&&(!v.symptoms||Array.isArray(v.symptoms)&&v.symptoms.every(t=>typeof t==='string')))||!x.sessions.every(s=>s&&typeof s.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(s.id)&&validDate(s.date)&&typeof s.type==='string'&&Array.isArray(s.sets)&&s.sets.every(z=>Number.isFinite(z.kg)&&Number.isFinite(z.reps))))throw Error('invalid');if(confirm('Replace local records with this backup?')){state=x;saved('Backup imported');go('home')}}catch(err){toast('Invalid backup file.')}finally{e.target.value=''}};
-function learn(){return `${head('Learn','Your personal training log reference')}${workoutNotes()}<section class="card"><h3>Core activation</h3><p>Dead bug and marching bridge · five alternating rounds in the screenshot routine.</p><div class="divider"></div><h3>Phase 4 workouts</h3><p>Squat + Step-up · Hip hinge + Single-leg hip hinge · Split squat + Single-leg hip hinge. Record only exercises you actually perform.</p><div class="divider"></div><h3>Tracking guide</h3><p>Pain rating: 1 = worst, 5 = none. The flag on a set denotes symptoms. Half/full depth is a personal log field. Weights are recorded as total external load.</p><div class="divider"></div><h3>Important</h3><p>This is a tracking tool, not a rehabilitation prescription. It does not decide when to increase load, switch phases or train through symptoms. Original instructional videos and the clinical rules of the referenced app are not included.</p></section>`}function render(){let pages={home,journal,entry,body,workout,session,milestones,month,settings,detail,learn,wholeBody1,wholeBody2,additionalDetail};if(page==='entry'&&!draft)page='journal';if(page==='body'&&!draft)page='journal';if(page==='session'&&!work)page='workout';app.innerHTML=(!storageOK?'<p class="warn" style="margin-bottom:12px">Local storage unavailable. Export backups to keep records.</p>':'')+pages[page]();nav();if(chartMode==='scroll'){const c=$('#progressChartScroll');if(c)c.scrollLeft=c.scrollWidth}if(page==='session'){updateSessionSummary();if(timerEnd>Date.now())updateTimer()}}render();
+function learn(){return `${head('Learn','Your personal training log reference')}${workoutNotes()}<section class="card"><h3>Core activation</h3><p>Dead bug and marching bridge · five alternating rounds in the screenshot routine.</p><div class="divider"></div><h3>Phase 4 workouts</h3><p>Squat + Step-up · Hip hinge + Single-leg hip hinge · Split squat + Single-leg hip hinge. Record only exercises you actually perform.</p><div class="divider"></div><h3>Tracking guide</h3><p>Pain rating: 1 = worst, 5 = none. The flag on a set denotes symptoms. Half/full depth is a personal log field. Weights are recorded as total external load.</p><div class="divider"></div><h3>Important</h3><p>This is a tracking tool, not a rehabilitation prescription. It does not decide when to increase load, switch phases or train through symptoms. Original instructional videos and the clinical rules of the referenced app are not included.</p></section>`}function render(){let pages={home,journal,entry,body,workout,session,milestones,month,settings,detail,learn,wholeBody1,wholeBody2,additionalDetail,insights};if(page==='entry'&&!draft)page='journal';if(page==='body'&&!draft)page='journal';if(page==='session'&&!work)page='workout';app.innerHTML=(!storageOK?'<p class="warn" style="margin-bottom:12px">Local storage unavailable. Export backups to keep records.</p>':'')+pages[page]();nav();if(chartMode==='scroll'){const c=$('#progressChartScroll');if(c)c.scrollLeft=c.scrollWidth}if(page==='session'){updateSessionSummary();if(timerEnd>Date.now())updateTimer()}}
+// v3.17 Insights — all analytics are calculated on-device, from existing dated records.
+const symptomTypes=['Aching','Burning','Tingling','Numbness','Electric shock','Stiffness','Weakness'];
+const sideTags=['Left','Right'];
+const allSymptomTags=[...sideTags,...symptomTypes];
+const dateLabel=d=>fmt(d,{day:'numeric',month:'short',year:'numeric'});
+const shiftDate=(d,n)=>dateKey(dayAdd(new Date(d+'T12:00:00'),n));
+const dayCount=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000)+1;
+const isDated=d=>typeof d==='string'&&validDate(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+const isInRange=(d,r)=>isDated(d)&&d>=r.start&&d<=r.end;
+const numOrNull=v=>v!==''&&v!=null&&Number.isFinite(Number(v))?Number(v):null;
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const dec=(v,n=1)=>v==null?'—':Number(v).toFixed(n);
+const showKg=v=>v==null?'—':kgText(v)+' kg';
+const formatVolume=v=>v==null?'—':Math.round(v).toLocaleString('en-GB')+' kg·reps';
+const painName=n=>['','Worst','Bad','Manage','Good','None'][n]||'Not recorded';
+const phaseTag=s=>[3,4].includes(Number(s.phase))?' · Phase '+Number(s.phase):'';
+const workoutLabel=s=>String(s.type||'Workout')+phaseTag(s);
+const validPain=e=>e&&Number.isInteger(Number(e.pain))&&Number(e.pain)>=1&&Number(e.pain)<=5?Number(e.pain):null;
+const datedEntries=r=>Object.entries(state.entries||{}).filter(([d,e])=>isInRange(d,r)&&e).sort((a,b)=>a[0].localeCompare(b[0]));
+const loggedSessions=r=>(state.sessions||[]).filter(s=>s&&isInRange(s.date,r)&&s.type!=='Core Relief').slice().sort((a,b)=>a.date.localeCompare(b.date)||String(a.savedAt||'').localeCompare(String(b.savedAt||'')));
+function observedFlags(r){
+  const flagged=new Set(datedEntries(r).filter(([,e])=>e.aggravation===true).map(([d])=>d));
+  for(const s of state.sessions||[])if(s&&isInRange(s.date,r)&&sessionFlag(s))flagged.add(s.date);
+  return flagged;
+}
+function selectedTags(e){
+  const raw=Array.isArray(e?.symptoms)?e.symptoms.filter(t=>typeof t==='string'):[];
+  return [...new Set([...sideTags.filter(t=>raw.includes(t)),...raw.filter(t=>!sideTags.includes(t))])];
+}
+function symptomSeverity(e,t){
+  if(!symptomTypes.includes(t))return null;
+  const v=e?.symptomIntensity?.[t];
+  return Number.isInteger(v)&&v>=1&&v<=5?v:null;
+}
+function symptomChips(e){
+  return selectedTags(e).map(t=>{
+    const intensity=symptomSeverity(e,t);
+    return `<span class="symptom-chip ${sideTags.includes(t)?'side':''}">${esc(t)}${intensity===null?'':` <b>${intensity}/5</b>`}</span>`;
+  }).join('');
+}
+function symptomSeverityFields(){
+  const active=selectedTags(draft).filter(t=>symptomTypes.includes(t));
+  if(!active.length)return '';
+  return `<div class="severity-box"><h3>Symptom intensity <span class="tiny">(optional)</span></h3><p class="tiny">1 = mild · 5 = severe. Separate from the daily back rating above.</p>${active.map(t=>`<div class="severity-row"><label>${esc(t)}</label><div role="group" aria-label="${esc(t)} intensity" class="severity-scale">${[1,2,3,4,5].map(i=>`<button type="button" aria-pressed="${symptomSeverity(draft,t)===i}" class="${symptomSeverity(draft,t)===i?'active':''}" onclick="setSymptomIntensity('${t}',${i})">${i}</button>`).join('')}</div></div>`).join('')}<p class="tiny">Tap a selected number again to leave the intensity unrecorded.</p></div>`;
+}
+function setSymptomIntensity(t,i){
+  if(!symptomTypes.includes(t)||!selectedTags(draft).includes(t)||!Number.isInteger(i)||i<1||i>5)return;
+  if(!draft.symptomIntensity||typeof draft.symptomIntensity!=='object'||Array.isArray(draft.symptomIntensity))draft.symptomIntensity={};
+  if(symptomSeverity(draft,t)===i)delete draft.symptomIntensity[t];else draft.symptomIntensity[t]=i;
+  renderAtScroll();
+}
+function sanitizeIntensity(e){
+  const clean={};
+  for(const t of selectedTags(e)){const v=symptomSeverity(e,t);if(v!==null)clean[t]=v}
+  e.symptomIntensity=clean;
+}
+function renderAtScroll(){const y=window.scrollY;render();window.scrollTo(0,y)}
+function actualReps(x){
+  if(!x||x.status==='skip')return 0;
+  const l=numOrNull(x.left),r=numOrNull(x.right);
+  if(unilateral(x.name)&&((l??0)>0||(r??0)>0))return Math.max(0,l??0)+Math.max(0,r??0);
+  return Math.max(0,numOrNull(x.reps)??0);
+}
+function isLoggedSet(x){return actualReps(x)>0}
+function loggedLoad(x){const kg=numOrNull(x?.kg);return isLoggedSet(x)&&kg!==null&&kg>=0?kg:null}
+function setFlag(x){return x.flag===true||x.status==='aggravation'}
+function volumeOfSession(s){return (s.sets||[]).reduce((sum,x)=>{const kg=loggedLoad(x);return sum+(kg===null?0:kg*actualReps(x))},0)}
+function mainExercise(ex){const n=String(ex||'').trim().toLowerCase();return n==='squat'?'Squat':n==='hip hinge'?'Hip hinge':null}
+function depthOf(x){
+  const d=String(x.depth||'').toLowerCase(),v=String(x.variation||'').toLowerCase();
+  if(d==='half'||v.includes('half'))return 'half';
+  if(d==='full'||v.includes('full'))return 'full';
+  return null;
+}
+function peakLoad(sessions,name){
+  const key=name.toLowerCase();let peak=null;
+  for(const s of sessions)for(const x of s.sets||[])if(String(x.name||'').trim().toLowerCase()===key){const kg=loggedLoad(x);if(kg!==null&&(peak===null||kg>peak))peak=kg}
+  return peak;
+}
+function periodStats(r){
+  const sessions=loggedSessions(r),entries=datedEntries(r),flags=observedFlags(r),days=new Set(sessions.map(s=>s.date)),flaggedDays=[...days].filter(d=>flags.has(d)).length;
+  const pain=entries.map(([,e])=>validPain(e)).filter(v=>v!==null);
+  const sleeps=entries.map(([,e])=>numOrNull(e.sleep)).filter(v=>v!==null&&v>=0&&v<=24);
+  const walks=entries.map(([,e])=>numOrNull(e.walking)).filter(v=>v!==null&&v>=0&&v<=1440);
+  return {sessions,entries,flags,days,flaggedDays,clearPct:days.size?100*(days.size-flaggedDays)/days.size:null,pain:mean(pain),painN:pain.length,sleep:mean(sleeps),sleepN:sleeps.length,walking:mean(walks),walkingN:walks.length,volume:sessions.reduce((sum,s)=>sum+volumeOfSession(s),0),squat:peakLoad(sessions,'Squat'),hinge:peakLoad(sessions,'Hip hinge')};
+}
+let insightsTab='overview',rangeMode='30',customStart=shiftDate(today(),-29),customEnd=today(),reviewMonth=today().slice(0,7),responseId='',romPhase='all',recordScope='all',heatSide='back',heatZone='',noteSearch='',includeReportNotes=false;
+function insightRange(){
+  if(rangeMode==='custom')return {start:customStart,end:customEnd};
+  return {start:shiftDate(today(),-Number(rangeMode)+1),end:today()};
+}
+function setInsightRange(v){
+  if(!['30','90','180','365','custom'].includes(v))return;
+  if(v==='custom'&&rangeMode!=='custom'){const r=insightRange();customStart=r.start;customEnd=r.end}
+  rangeMode=v;responseId='';heatZone='';renderAtScroll();
+}
+function applyInsightDates(){
+  const a=$('#insightStart')?.value,b=$('#insightEnd')?.value;
+  if(!isDated(a)||!isDated(b)||a>b||b>today()||dayCount(a,b)>366){toast('Choose a valid date range of up to one year, ending today or earlier.');return}
+  customStart=a;customEnd=b;rangeMode='custom';responseId='';heatZone='';renderAtScroll();
+}
+const insightTabs=[['overview','Overview'],['workouts','Workouts'],['symptoms','Symptoms'],['recovery','Recovery'],['report','Report']];
+function openInsights(tab='overview'){insightsTab=insightTabs.some(([v])=>v===tab)?tab:'overview';go('insights')}
+function setInsightsTab(tab){if(!insightTabs.some(([v])=>v===tab))return;insightsTab=tab;render();window.scrollTo(0,0)}
+function insightControls(r){
+  return `<section class="card insight-controls no-print"><div class="insight-tabs" role="group" aria-label="Insights sections">${insightTabs.map(([v,l])=>`<button type="button" aria-pressed="${insightsTab===v}" class="${insightsTab===v?'active':''}" onclick="setInsightsTab('${v}')">${l}</button>`).join('')}</div><div class="divider"></div><label>Date range</label><div class="range-buttons" role="group" aria-label="Date range">${[['30','30d'],['90','90d'],['180','6m'],['365','1y'],['custom','Custom']].map(([v,l])=>`<button type="button" class="${rangeMode===v?'active':''}" aria-pressed="${rangeMode===v}" onclick="setInsightRange('${v}')">${l}</button>`).join('')}</div>${rangeMode==='custom'?`<div class="custom-dates"><div class="field"><label for="insightStart">From</label><input id="insightStart" type="date" value="${customStart}" max="${today()}"></div><div class="field"><label for="insightEnd">To</label><input id="insightEnd" type="date" value="${customEnd}" max="${today()}"></div></div><button class="btn soft wide" style="margin-top:8px" onclick="applyInsightDates()">Apply dates</button>`:''}<p class="tiny" style="margin-top:8px">${dateLabel(r.start)} – ${dateLabel(r.end)} · ${dayCount(r.start,r.end)} days</p></section>`;
+}
+function insightsHomeCard(){
+  const r={start:shiftDate(today(),-29),end:today()},m=periodStats(r),e=state.entries[today()],backup=backupInfo();
+  return `<section class="card insights-home"><div class="row"><div><div class="eyebrow">Insights</div><h2 style="margin:5px 0 3px">Your trends</h2><p class="mini">Last 30 days</p></div><span class="symbol">↗</span></div><div class="insight-kpis three"><div><b>${m.sessions.length}</b><small>Workouts</small></div><div><b>${m.clearPct===null?'—':Math.round(m.clearPct)+'%'}</b><small>Days without flags</small></div><div><b>${dec(m.pain)}</b><small>Back rating / 5</small></div></div>${selectedTags(e).length?`<div class="divider"></div><p class="tiny">Today's symptoms</p><div class="symptom-chips">${symptomChips(e)}</div>`:''}<button class="btn soft wide" style="margin-top:14px" onclick="openInsights()">Open insights　›</button>${backup.due?`<button class="backup-nudge" onclick="go('settings')"><span>↧</span><span>${esc(backup.message)} · Export backup</span>›</button>`:''}</section>`;
+}
+function monthRange(key){
+  const [y,m]=key.split('-').map(Number),a=dateKey(new Date(y,m-1,1)),b=dateKey(new Date(y,m,0));
+  return {start:a,end:b>today()?today():b};
+}
+function changeReviewMonth(delta){
+  const [y,m]=reviewMonth.split('-').map(Number),next=dateKey(new Date(y,m-1+delta,1)).slice(0,7);
+  if(next<=today().slice(0,7)){reviewMonth=next;renderAtScroll()}
+}
+function changeText(a,b,suffix='',digits=0){
+  if(a===null||b===null)return 'No comparison';
+  const d=Number((a-b).toFixed(digits));
+  return (d>0?'+':'')+d+suffix+' vs prior month';
+}
+function monthlyReview(){
+  const r=monthRange(reviewMonth),[y,m]=reviewMonth.split('-').map(Number),prior=monthRange(dateKey(new Date(y,m-2,1)).slice(0,7)),a=periodStats(r),b=periodStats(prior),current=reviewMonth===today().slice(0,7);
+  const items=[
+    ['Workouts',a.sessions.length,changeText(a.sessions.length,b.sessions.length)],
+    ['Days without flags',a.clearPct===null?'—':Math.round(a.clearPct)+'%',changeText(a.clearPct,b.clearPct,' pp')],
+    ['Avg. back rating',a.pain===null?'—':dec(a.pain)+'/5',changeText(a.pain,b.pain,'',1)],
+    ['Highest squat',showKg(a.squat),changeText(a.squat,b.squat,' kg',1)],
+    ['Highest hip hinge',showKg(a.hinge),changeText(a.hinge,b.hinge,' kg',1)],
+    ['Training volume',formatVolume(a.volume),changeText(a.volume,b.volume,' kg·reps')]
+  ];
+  return `<section class="card"><div class="row"><button class="iconbtn" aria-label="Previous review month" onclick="changeReviewMonth(-1)">‹</button><div style="text-align:center"><div class="eyebrow">Monthly review</div><h3>${fmt(r.start,{month:'long',year:'numeric'})}</h3></div><button class="iconbtn" aria-label="Next review month" ${current?'disabled':''} onclick="changeReviewMonth(1)">›</button></div><p class="tiny" style="text-align:center;margin:9px 0">${a.entries.length} daily entries · ${a.days.size} training days${current?' · month to date':''}</p><div class="insight-kpis">${items.map(([l,v,d])=>`<div><small>${l}</small><b>${esc(v)}</b><small>${esc(d)}</small></div>`).join('')}</div><p class="tiny" style="margin-top:11px">Monthly comparisons use actual recorded days and sessions. An unfinished month is compared with the previous full month. Back rating: 1 worst, 5 none.</p></section>`;
+}
+function responseDays(s){
+  return [0,1,2].map(offset=>{
+    const date=shiftDate(s.date,offset),entry=state.entries[date],sessions=state.sessions.filter(x=>x.date===date&&x.type!=='Core Relief'),future=date>today(),rating=future?null:validPain(entry);
+    return {offset,date,entry,sessions,future,rating,flag:!future&&dayFlag(date)};
+  });
+}
+function workoutResponse(r){
+  const sessions=loggedSessions(r).slice().reverse().sort((a,b)=>b.date.localeCompare(a.date));
+  if(!sessions.length)return `<section class="card"><h3>Workout response · 48h</h3><p class="empty">Log a workout and daily back ratings to see its day-by-day response.</p></section>`;
+  const s=sessions.find(x=>x.id===responseId)||sessions[0],days=responseDays(s);
+  const peak=Math.max(-1,...(s.sets||[]).map(x=>loggedLoad(x)??-1));
+  return `<section class="card"><div class="eyebrow">Workout response</div><h3 style="margin:5px 0">How you felt afterwards</h3><div class="field"><label for="responseSession">Workout</label><select id="responseSession" onchange="responseId=this.value;renderAtScroll()">${sessions.map(x=>`<option value="${esc(x.id)}" ${x.id===s.id?'selected':''}>${esc(dateLabel(x.date)+' · '+workoutLabel(x))}</option>`).join('')}</select></div><p class="tiny" style="margin-top:8px">${esc(workoutLabel(s))} · ${peak>=0?'Peak '+showKg(peak)+' · ':''}${s.sets.length} sets${s.rpe?' · RPE '+esc(s.rpe)+'/10':''}</p><div class="response-grid">${days.map(d=>`<div class="response-day" style="background:${d.rating===null?'#f1f3f0':colors[d.rating]+'48'}"><small>${['Workout day','Next day · +24h','Day 2 · +48h'][d.offset]}</small><b>${d.rating===null?'—':d.rating+'/5'}</b><span>${d.future?'Pending':d.rating===null?'No rating':painName(d.rating)}</span><small>${fmt(d.date)}</small>${d.flag?'<span class="flag-text">⚑ Flagged</span>':''}${d.offset>0&&d.sessions.length?`<small>${d.sessions.length} other workout${d.sessions.length===1?'':'s'}</small>`:d.offset===0&&d.sessions.length>1?`<small>${d.sessions.length} workouts</small>`:''}</div>`).join('')}</div><p class="tiny" style="margin-top:10px">Uses daily journal dates (not exact elapsed hours). Missing ratings stay blank. Other workouts and daily activities can influence the result; this is not a causal attribution.</p></section>`;
+}
+function workoutComparisonData(r){
+  const sessions=loggedSessions(r),flags=observedFlags(r),group=new Map();
+  for(const s of sessions){const label=workoutLabel(s);if(!group.has(label))group.set(label,{label,sessions:0,days:new Set()});const g=group.get(label);g.sessions++;g.days.add(s.date)}
+  return [...group.values()].map(g=>({...g,total:g.days.size,flagged:[...g.days].filter(d=>flags.has(d)).length})).sort((a,b)=>a.label.localeCompare(b.label));
+}
+function workoutComparison(r){
+  const data=workoutComparisonData(r);
+  return `<section class="card"><h3>Aggravation by workout type</h3><p class="tiny" style="margin:6px 0 14px">Flagged days / training days for each type</p>${data.length?data.map(g=>`<div class="analysis-bar-row"><div class="row"><b>${esc(g.label)}</b><span>${Math.round(g.flagged/g.total*100)}%</span></div><div class="analysis-bar"><i style="width:${g.flagged/g.total*100}%;background:#cd8a7f"></i></div><p class="tiny">${g.flagged} / ${g.total} days · ${g.sessions} session${g.sessions===1?'':'s'}</p></div>`).join(''):'<p class="empty">No workouts in this range.</p>'}<p class="tiny" style="margin-top:12px">A flag from any workout or the daily journal marks the entire day. A day with different workout types may count in multiple rows; the flag cannot be attributed to one exercise.</p></section>`;
+}
+function romPoints(r,name,phase=romPhase){
+  const rows=[];let unknown=0;
+  for(const s of loggedSessions(r)){
+    if(s.additional||!['Squat Workout','Hip Hinge Workout'].includes(s.type)||phase!=='all'&&Number(s.phase)!==Number(phase))continue;
+    const sets=(s.sets||[]).filter(x=>mainExercise(x.name)===name&&loggedLoad(x)!==null);
+    if(!sets.length)continue;
+    for(const mode of ['half','full']){
+      const group=sets.filter(x=>depthOf(x)===mode);
+      if(group.length){const kg=Math.max(...group.map(loggedLoad));rows.push({date:s.date,mode,kg,phase:s.phase,flag:group.some(x=>loggedLoad(x)===kg&&setFlag(x)),sessionId:s.id})}
+    }
+    if(sets.some(x=>!depthOf(x)))unknown++;
+  }
+  return {rows,unknown};
+}
+function romChart(r,name,phase=romPhase){
+  const {rows,unknown}=romPoints(r,name,phase),palette={half:'#225b50',full:'#8553a7'},title=name==='Squat'?'Squat':'Hip Hinge';
+  if(!rows.length)return `<section class="card"><h3>${title} · range of motion</h3><p class="empty">No recorded Half or Full rep sets for this filter. Choose depth in a workout to start tracking.</p>${unknown?`<p class="tiny">${unknown} session(s) contain sets without recorded depth.</p>`:''}</section>`;
+  const L=36,R=337,T=24,B=176,span=Math.max(1,dayCount(r.start,r.end)-1),top=Math.max(5,Math.ceil(Math.max(...rows.map(p=>p.kg))/5)*5),y=v=>B-(v/top)*(B-T),x=d=>r.start===r.end?(L+R)/2:L+(dayCount(r.start,d)-1)/span*(R-L);
+  const groups=['half','full'],grid=Array.from({length:5},(_,i)=>{const n=top*i/4;return `<line x1="${L}" x2="${R}" y1="${y(n)}" y2="${y(n)}" stroke="#e4e8e4"/><text x="${L-5}" y="${y(n)+3}" text-anchor="end">${kgText(n)}</text>`}).join('');
+  const tickDates=[...new Set(Array.from({length:4},(_,i)=>shiftDate(r.start,Math.round((dayCount(r.start,r.end)-1)*i/3))))];
+  const ticks=tickDates.map((d,i)=>{const a=tickDates.length===1?'middle':i===0?'start':i===tickDates.length-1?'end':'middle';return `<text x="${x(d)}" y="${B+18}" text-anchor="${a}">${fmt(d)}</text>`}).join('');
+  const id=name==='Squat'?'romSquat':'romHinge';
+  return `<section class="card"><h3>${title} · range of motion</h3><p class="tiny" style="margin:5px 0">Highest recorded weight at each depth per session</p><svg class="analytics-svg" viewBox="0 0 350 207" aria-label="${title} half and full rep progress"><text x="5" y="12">kg</text>${grid}${ticks}${groups.map(mode=>{const pts=rows.filter(p=>p.mode===mode);return `<polyline points="${pts.map(p=>x(p.date)+','+y(p.kg)).join(' ')}" stroke="${palette[mode]}" stroke-width="1.8" fill="none" stroke-linejoin="round"/>${pts.map(p=>{const info=(mode==='half'?'Half':'Full')+' · '+showKg(p.kg)+' · '+dateLabel(p.date)+(p.phase?' · Phase '+p.phase:'')+(p.flag?' · flagged':'');return `<g role="button" tabindex="0" class="data-point" aria-label="${esc(info)}" data-info="${esc(info)}" onclick="document.getElementById('${id}').textContent=this.dataset.info" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.dispatchEvent(new Event('click'))}"><title>${esc(info)}</title>${mode==='half'?`<circle cx="${x(p.date)}" cy="${y(p.kg)}" r="4" fill="${palette[mode]}" stroke="#fff"/>`:`<rect x="${x(p.date)-4}" y="${y(p.kg)-4}" width="8" height="8" rx="1" fill="${palette[mode]}" stroke="#fff"/>`}${p.flag?`<circle cx="${x(p.date)}" cy="${y(p.kg)}" r="7" fill="none" stroke="#b34e40"/>`:''}<circle cx="${x(p.date)}" cy="${y(p.kg)}" r="8" fill="transparent"/></g>`}).join('')}`}).join('')}</svg><div class="two-series">${groups.map(mode=>{const p=rows.filter(p=>p.mode===mode).at(-1);return `<div><span style="color:${palette[mode]}">${mode==='half'?'● Half reps':'■ Full reps'}</span><b>${p?showKg(p.kg):'—'}</b><small>${p?dateLabel(p.date):'No record'}</small></div>`}).join('')}</div><p id="${id}" class="pointdetail" aria-live="polite">Tap a point for details.</p>${unknown?`<p class="tiny">${unknown} session(s) contain sets without recorded depth; those sets are not plotted.</p>`:''}</section>`;
+}
+function personalRecordData(r){
+  const groups=new Map();
+  for(const s of loggedSessions(r))for(const x of s.sets||[]){
+    const kg=loggedLoad(x),name=String(x.name||'').trim();if(kg===null||!name)continue;
+    const key=name.toLowerCase(),candidate={name,kg,date:s.date,phase:s.phase,depth:depthOf(x),flag:setFlag(x),sessionId:s.id};
+    if(!groups.has(key))groups.set(key,{name,best:null,clear:null});
+    const g=groups.get(key);if(!g.best||kg>=g.best.kg)g.best=candidate;
+    if(!candidate.flag&&(!g.clear||kg>=g.clear.kg))g.clear=candidate;
+  }
+  return [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
+function recordsCard(r){
+  const data=personalRecordData(recordScope==='all'?allHistoryRange():r);
+  return `<section class="card"><h3>Personal records</h3><div class="range-buttons" role="group" aria-label="Personal record period">${[['all','All-time'],['range','Selected period']].map(([v,l])=>`<button class="${recordScope===v?'active':''}" aria-pressed="${recordScope===v}" onclick="recordScope='${v}';renderAtScroll()">${l}</button>`).join('')}</div><p class="tiny" style="margin:5px 0 12px">Highest recorded external load per exercise ${recordScope==='all'?'in all individually logged sessions':'in the selected period'}.</p>${data.length?data.map(g=>`<div class="record-row"><div><b>${esc(g.name)}</b><small>${dateLabel(g.best.date)}${g.best.phase?' · P'+esc(g.best.phase):''}${g.best.depth?' · '+esc(g.best.depth):''}${g.best.flag?' · ⚑ flagged set':''}</small>${g.best.flag?`<small>Highest non-flagged set: ${g.clear?showKg(g.clear.kg):'—'}</small>`:''}</div><strong>${showKg(g.best.kg)}</strong></div>`).join(''):'<p class="empty">No exercise records yet.</p>'}<p class="tiny" style="margin-top:10px">Includes recorded bodyweight sets as 0 kg. Exercise loads and variations are logged values, not recommendations or clearance to progress.</p></section>`;
+}
+function weeklyVolumeData(r){
+  const weeks=[],startDate=new Date(r.start+'T12:00:00'),first=shiftDate(r.start,-((startDate.getDay()+6)%7));
+  let k=first;
+  while(k<=r.end){
+    const end=shiftDate(k,6),a=k<r.start?r.start:k,b=end>r.end?r.end:end;
+    weeks.push({date:k,start:a,end:b,volume:0,sessions:0});k=shiftDate(k,7);
+  }
+  const byDate=new Map(weeks.map(w=>[w.date,w]));
+  for(const s of loggedSessions(r)){const monday=shiftDate(s.date,-((new Date(s.date+'T12:00:00').getDay()+6)%7)),w=byDate.get(monday);if(w){w.volume+=volumeOfSession(s);w.sessions++}}
+  return weeks;
+}
+function volumeCard(r){
+  const weeks=weeklyVolumeData(r),total=weeks.reduce((sum,w)=>sum+w.volume,0),max=Math.max(1,...weeks.map(w=>w.volume)),has=weeks.some(w=>w.sessions);
+  return `<section class="card"><h3>Weekly training volume</h3><p class="mini" style="margin:5px 0"><b style="color:var(--ink)">${formatVolume(total)}</b> · selected period</p>${has?`<div class="volume-scroll" tabindex="0" aria-label="Weekly volume chart, scroll horizontally"><div class="volume-bars" style="min-width:${Math.max(240,weeks.length*58)}px">${weeks.map(w=>{const v=Math.round(w.volume),info=fmt(w.start)+' – '+fmt(w.end)+': '+formatVolume(w.volume)+' · '+w.sessions+' sessions';return `<button type="button" class="volume-column" data-info="${esc(info)}" aria-label="${esc(info)}" onclick="document.getElementById('volume-detail').textContent=this.dataset.info"><small>${v>=1000?(v/1000).toFixed(1)+'k':v}</small><span class="volume-space"><i style="height:${w.volume?Math.max(3,w.volume/max*100):2}%"></i></span><span>${fmt(w.date,{day:'numeric',month:'short'})}</span></button>`}).join('')}</div></div><p class="pointdetail" id="volume-detail" aria-live="polite">Tap a week for its exact total; swipe for earlier weeks.</p>`:'<p class="empty">No workouts in this period.</p>'}<p class="tiny">External kg × recorded repetitions. Left and right reps are added when logged separately. Unweighted sets add zero; skipped sets are excluded. Weeks start on Monday; edge weeks may be partial.</p></section>`;
+}
+function regionFrequency(r){
+  const entries=datedEntries(r),zones=[...frontZones,...backZones],known=new Map(zones.map(z=>[z.key,z])),counts=new Map(),legacy=new Map();
+  for(const [,e] of entries)for(const [key,val] of Object.entries(e.map||{})){
+    const n=Number(val);if(!(n>=1&&n<=5))continue;
+    const map=known.has(key)?counts:legacy;
+    if(!map.has(key))map.set(key,{key,days:0,intensities:[]});
+    const g=map.get(key);g.days++;g.intensities.push(n);
+  }
+  const rows=[...counts.values()].map(g=>({...g,label:known.get(g.key).label,side:g.key.split(':')[0],avg:mean(g.intensities)})).sort((a,b)=>b.days-a.days||a.label.localeCompare(b.label));
+  return {entries:entries.length,rows,legacy:[...legacy.values()].sort((a,b)=>b.days-a.days)};
+}
+const frequencyColors=['#eee9e1','#f9dfaa','#f3b77a','#e8885d','#c75e4c','#923b31'];
+function frequencyColor(n,total){return frequencyColors[n===0||total===0?0:Math.max(1,Math.min(5,Math.ceil(n/total*5)))]}
+function heatSelect(key){
+  if(![...frontZones,...backZones].some(z=>z.key===key))return;
+  heatZone=key;renderAtScroll();
+}
+function changeHeatSide(side){if(!['front','back'].includes(side))return;heatSide=side;heatZone='';renderAtScroll()}
+function frequencyFigure(data){
+  const front=heatSide==='front',zones=front?frontZones:backZones,byKey=new Map(data.rows.map(g=>[g.key,g]));
+  const selected=zones.find(z=>z.key===heatZone),count=selected?(byKey.get(selected.key)?.days||0):0;
+  return `<div class="heatmap-panel"><div class="phasepicker" role="group" aria-label="Body map view">${['back','front'].map(side=>`<button type="button" aria-pressed="${heatSide===side}" class="${heatSide===side?'active':''}" onclick="changeHeatSide('${side}')">${side[0].toUpperCase()+side.slice(1)}</button>`).join('')}</div><svg class="anatomy-svg heatmap-svg" viewBox="${front?'-12 34 214 607':'86 -7 222 660'}" role="group" aria-label="${heatSide} symptom frequency heatmap"><defs><linearGradient id="skinMuted"><stop stop-color="#ded8ce"/><stop offset="1" stop-color="#f2eee7"/></linearGradient></defs>${front?neutralToSvg(frontNeutral,190):neutralToSvg(backNeutral,394)}${zones.map(z=>{const n=byKey.get(z.key)?.days||0,info=z.label+' · '+n+' of '+data.entries+' logged days';return `<path class="anatomy-zone heat-zone ${heatZone===z.key?'heat-selected':''}" d="${z.d}" ${z.transform?`transform="${z.transform}"`:''} fill="${frequencyColor(n,data.entries)}" tabindex="0" role="button" aria-label="${esc(info)}" onclick="heatSelect('${z.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();heatSelect('${z.key}')}"><title>${esc(info)}</title></path>`}).join('')}</svg><div class="anatomy-sides"><span>${front?'R':'L'}</span><span>${front?'L':'R'}</span></div><div class="frequency-legend"><span>0%</span>${frequencyColors.map(c=>`<i style="background:${c}"></i>`).join('')}<span>100%</span></div><p class="ag-detail" aria-live="polite">${selected?esc(selected.label)+' · '+count+' of '+data.entries+' logged days':'Tap a region to see its frequency.'}</p></div>`;
+}
+function symptomFrequency(r){
+  const entries=datedEntries(r),groups=new Map();
+  for(const [,e] of entries)for(const t of selectedTags(e)){
+    if(!groups.has(t))groups.set(t,{tag:t,days:0,intensities:[]});
+    const g=groups.get(t);g.days++;const n=symptomSeverity(e,t);if(n!==null)g.intensities.push(n);
+  }
+  return {entries:entries.length,rows:[...groups.values()].map(g=>({...g,avg:mean(g.intensities)})).sort((a,b)=>b.days-a.days||a.tag.localeCompare(b.tag))};
+}
+function symptomIntensityCard(r){
+  const data=symptomFrequency(r);
+  return `<section class="card"><h3>Symptom tags &amp; intensity</h3><p class="tiny" style="margin:6px 0 12px">${data.entries} daily entries · frequency and average recorded intensity</p>${data.rows.length?data.rows.map(g=>`<div class="analysis-bar-row"><div class="row"><b>${esc(g.tag)}</b><span>${g.days} day${g.days===1?'':'s'}</span></div><div class="analysis-bar"><i style="width:${data.entries?g.days/data.entries*100:0}%"></i></div>${sideTags.includes(g.tag)?'<p class="tiny">Side tag</p>':`<p class="tiny">${g.avg===null?'Intensity not recorded':'Avg. severity '+dec(g.avg)+'/5 · '+g.intensities.length+' ratings'}</p>`}</div>`).join(''):'<p class="empty">No symptom tags in this period.</p>'}<p class="tiny" style="margin-top:10px">Side tags can appear together with any symptom. Intensity is optional (1 mild, 5 severe); historical entries without ratings are not assigned a value.</p></section>`;
+}
+function bodyFrequencyCard(r){
+  const data=regionFrequency(r);
+  return `<section class="card"><div class="eyebrow">Body map history</div><h3 style="margin-top:5px">Symptom frequency</h3><p class="tiny" style="margin:5px 0 14px">Percentage of ${data.entries} logged daily entries with each region marked.</p>${frequencyFigure(data)}<div class="divider"></div><h3>Most marked regions</h3>${data.rows.length?data.rows.map(g=>`<div class="analysis-bar-row"><div class="row"><b>${esc(g.label)} <span class="tiny">· ${g.side}</span></b><span>${g.days}d</span></div><div class="analysis-bar"><i style="background:${frequencyColor(g.days,data.entries)};width:${data.entries?g.days/data.entries*100:0}%"></i></div><p class="tiny">Avg. marked intensity ${dec(g.avg)}/5</p></div>`).join(''):'<p class="empty">No current-map regions marked in this period.</p>'}${data.legacy.length?`<details style="margin-top:12px"><summary class="iconbtn">Older region labels (preserved) ›</summary>${data.legacy.map(g=>stat(esc(g.key),g.days+' days')).join('')}</details>`:''}<p class="tiny" style="margin-top:10px">An unmarked region is not proof that symptoms were absent. Each region counts once per logged day. Front and back are tracked separately.</p></section>`;
+}
+function pairingData(r,key){
+  const max=key==='sleep'?24:1440;
+  return datedEntries(r).flatMap(([date,e])=>{const x=numOrNull(e[key]),y=validPain(e);return x===null||x<0||x>max||y===null?[]:[{x,y,date,flag:dayFlag(date)}]});
+}
+function pearson(rows){
+  if(rows.length<5)return null;
+  const mx=mean(rows.map(p=>p.x)),my=mean(rows.map(p=>p.y));
+  let xx=0,yy=0,xy=0;
+  for(const p of rows){xx+=(p.x-mx)**2;yy+=(p.y-my)**2;xy+=(p.x-mx)*(p.y-my)}
+  return xx>0&&yy>0?Math.max(-1,Math.min(1,xy/Math.sqrt(xx*yy))):null;
+}
+function recoveryScatter(r,key){
+  const rows=pairingData(r,key),sleep=key==='sleep',unit=sleep?'hours':'minutes',title=sleep?'Sleep & back rating':'Walking & back rating',corr=pearson(rows);
+  if(!rows.length)return `<section class="card"><h3>${title}</h3><p class="empty">Log ${sleep?'sleep':'walking'} and a back rating on the same day to see this chart.</p></section>`;
+  const L=34,R=331,T=23,B=170,raw=Math.max(...rows.map(p=>p.x)),step=sleep?2:Math.max(10,Math.ceil(raw/40)*10),top=Math.max(step,Math.ceil(raw/step)*step),X=x=>L+x/top*(R-L),Y=y=>B-(y-1)/4*(B-T),id='scatter-'+key;
+  return `<section class="card"><h3>${title}</h3><p class="tiny" style="margin:5px 0">${rows.length} days with both values recorded</p><svg class="analytics-svg" viewBox="0 0 350 210" aria-label="${title} scatter chart"><text x="5" y="12">Rating</text>${[1,2,3,4,5].map(y=>`<line x1="${L}" x2="${R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#e2e6e3"/><text x="${L-6}" y="${Y(y)+4}" text-anchor="end">${y}</text>`).join('')}${[0,1,2,3,4].map(i=>{const n=top*i/4;return `<text x="${X(n)}" y="${B+16}" text-anchor="middle">${kgText(n)}</text>`}).join('')}<text x="${(L+R)/2}" y="${B+31}" text-anchor="middle">${unit}</text>${rows.map(p=>{const info=dateLabel(p.date)+' · '+p.x+' '+unit+' · rating '+p.y+'/5'+(p.flag?' · flagged day':'');return `<g role="button" tabindex="0" aria-label="${esc(info)}" data-info="${esc(info)}" onclick="document.getElementById('${id}').textContent=this.dataset.info" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.dispatchEvent(new Event('click'))}"><title>${esc(info)}</title><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="${p.flag?'#bd6759':'#225b50'}" opacity=".75" stroke="#fff" stroke-width=".8"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="8" fill="transparent"/></g>`}).join('')}</svg><p class="pointdetail" id="${id}" aria-live="polite">Tap a point for details.</p><div class="record-row"><div><b>Recorded association (r)</b><small>${corr===null?'Needs at least 5 paired days and variation in both values':'Positive r means higher back ratings (less pain) with higher '+(sleep?'sleep duration':'walking time')}</small></div><strong>${corr===null?'—':(corr>0?'+':'')+corr.toFixed(2)}</strong></div><p class="tiny">Exploratory, same-day Pearson correlation. It does not establish cause, safe activity limits, or a recommended amount of ${sleep?'sleep':'walking'}.</p></section>`;
+}
+function recoverySummary(r){
+  const m=periodStats(r);
+  return `<section class="card"><h3>Recovery tracker</h3><div class="insight-kpis three"><div><b>${m.sleep===null?'—':dec(m.sleep)+'h'}</b><small>Avg. sleep · ${m.sleepN}d</small></div><div><b>${m.walking===null?'—':dec(m.walking,0)+'m'}</b><small>Avg. walk · ${m.walkingN}d</small></div><div><b>${m.pain===null?'—':dec(m.pain)+'/5'}</b><small>Back rating · ${m.painN}d</small></div></div><p class="tiny" style="margin-top:12px">Back rating: 1 worst, 5 none. Missing values are excluded. Red chart dots are aggravation-flagged days.</p></section>`;
+}
+function recoveryTable(r){
+  const data=datedEntries(r).filter(([,e])=>numOrNull(e.sleep)!==null||numOrNull(e.walking)!==null).reverse();
+  return `<section class="card"><h3>Daily recovery records</h3><div class="data-table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Sleep</th><th>Walk</th><th>Rating</th></tr></thead><tbody>${data.slice(0,30).map(([d,e])=>`<tr><td>${fmt(d)} ${dayFlag(d)?'⚑':''}</td><td>${numOrNull(e.sleep)===null?'—':dec(Number(e.sleep))+'h'}</td><td>${numOrNull(e.walking)===null?'—':esc(e.walking)+'m'}</td><td>${validPain(e)===null?'—':validPain(e)+'/5'}</td></tr>`).join('')}</tbody></table></div>${!data.length?'<p class="empty">No recovery measurements.</p>':''}${data.length>30?`<p class="tiny">Latest 30 of ${data.length} measured days. Export the report for the full selected period.</p>`:''}</section>`;
+}
+function backupInfo(){
+  const time=typeof state.lastBackupAt==='string'?Date.parse(state.lastBackupAt):NaN;
+  if(!Number.isFinite(time)||time>Date.now())return {due:true,message:'No JSON backup export recorded',text:'No JSON backup export recorded on this device.'};
+  const d=new Date(time),days=Math.max(0,dayCount(dateKey(d),today())-1),due=days>=7;
+  return {due,days,message:due?'Backup last exported '+days+' days ago':'Backup exported '+(days===0?'today':days+' days ago'),text:'Last JSON export: '+dateLabel(dateKey(d))+' · '+(days===0?'today':days+' days ago')};
+}
+function markBackupExport(stamp){
+  state.lastBackupAt=stamp;save();if(page==='settings'||page==='home')renderAtScroll();
+}
+function backupStatusCard(){
+  const b=backupInfo();
+  return `<div class="backup-status ${b.due?'due':''}"><b>${esc(b.text)}</b><p class="tiny">${b.due?'A weekly backup is due.':'Your weekly backup reminder is up to date.'} An export records the share or download action; the app cannot verify the file was saved to Files.</p></div>`;
+}
+function searchText(v){return String(v??'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i')}
+function workoutNotesResults(){
+  const q=searchText(noteSearch).trim();
+  const notes=state.sessions.filter(s=>typeof s.note==='string'&&s.note.trim()).slice().sort((a,b)=>b.date.localeCompare(a.date)||(noteTimestamp(b)?.getTime()||0)-(noteTimestamp(a)?.getTime()||0)||state.sessions.indexOf(b)-state.sessions.indexOf(a));
+  const filtered=notes.filter(s=>!q||searchText([s.note,s.type,s.date,dateLabel(s.date),phaseTag(s),dayFlag(s.date)?'Aggravation flagged':''].join(' ')).includes(q));
+  return `${q?`<p class="tiny" style="margin-bottom:8px">${filtered.length} of ${notes.length} notes</p>`:''}${filtered.length?filtered.map(s=>{const flag=dayFlag(s.date),t=noteTimestamp(s),time=t?t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'Time not recorded',savedDate=t?dateKey(t):null;return `<article class="note-record ${flag?'flagged':''}">${flag?'<span class="note-flag">⚑ Aggravation day</span>':''}<div class="note-title">${esc(workoutLabel(s))}</div><div class="note-meta">${dateLabel(s.date)} · ${savedDate&&savedDate!==s.date?'Saved '+dateLabel(savedDate)+' · ':''}${esc(time)}${s.rpe?' · RPE '+esc(s.rpe)+'/10':''}</div><p>${esc(s.note)}</p></article>`}).join(''):`<p class="empty">${q?'No matching notes.':'No workout notes yet. Add a note in Rate your session.'}</p>`}`;
+}
+function searchWorkoutNotes(v){
+  noteSearch=v;const results=$('#workoutNoteResults');if(results)results.innerHTML=workoutNotesResults();
+}
+function workoutNotes(){
+  return `<section class="card" id="workout-notes"><div class="eyebrow">Training journal</div><h2 style="margin:7px 0 5px">Workout notes</h2><p class="mini" style="margin-bottom:12px">Notes from Rate your session · newest first</p><div class="field" style="margin-bottom:12px"><label for="note-search">Search notes</label><div class="row"><input id="note-search" type="search" placeholder="Search workout, date or note…" value="${esc(noteSearch)}" oninput="searchWorkoutNotes(this.value)"><button type="button" class="iconbtn" aria-label="Clear search" onclick="document.getElementById('note-search').value='';searchWorkoutNotes('')">Clear</button></div></div><div id="workoutNoteResults" aria-live="polite">${workoutNotesResults()}</div></section>`;
+}
+function allHistoryRange(){
+  const dates=state.sessions.map(s=>s.date).filter(d=>isDated(d)&&d<=today()).sort();
+  return {start:dates[0]||today(),end:today()};
+}
+function reportData(r,withNotes=false){
+  const m=periodStats(r),regions=regionFrequency(r),symptoms=symptomFrequency(r),comparisons=workoutComparisonData(r);
+  const sections=[],add=(title,rows)=>sections.push({title,rows:rows.length?rows:[['','No records in this period.']]});
+  add('Summary',[
+    ['Daily entries',m.entries.length+' days of '+dayCount(r.start,r.end)],
+    ['Sessions',String(m.sessions.length)+' individually logged workouts; '+m.days.size+' training days'],
+    ['Aggravation',m.flaggedDays+' flagged training days of '+m.days.size+(m.clearPct===null?'':' · '+Math.round(m.clearPct)+'% without flags')+'; '+m.flags.size+' flagged days overall'],
+    ['Average back rating',m.pain===null?'Not recorded':dec(m.pain)+'/5 ('+m.painN+' rated days; 1 worst, 5 none)'],
+    ['Average sleep / walk',(m.sleep===null?'—':dec(m.sleep)+' h')+' / '+(m.walking===null?'—':dec(m.walking,0)+' min')+' · '+m.sleepN+' / '+m.walkingN+' measured days'],
+    ['Highest squat / hip hinge',showKg(m.squat)+' / '+showKg(m.hinge)],
+    ['External training volume',formatVolume(m.volume)]
+  ]);
+  add('Workout types & flagged training days',comparisons.map(g=>[g.label,g.sessions+' sessions; '+g.flagged+' of '+g.total+' training days flagged ('+Math.round(g.flagged/g.total*100)+'%)']));
+  add('Range of motion: highest recorded loads', ['Squat','Hip hinge'].flatMap(name=>{
+    const {rows,unknown}=romPoints(r,name,'all');
+    return ['half','full'].map(mode=>{const p=rows.filter(x=>x.mode===mode).sort((a,b)=>b.kg-a.kg||b.date.localeCompare(a.date))[0];return [name+' · '+mode,p?showKg(p.kg)+' · '+dateLabel(p.date)+(p.phase?' · Phase '+p.phase:'')+(p.flag?' · flagged set':''):'No recorded '+mode+' depth'+(unknown?' ('+unknown+' sessions contain sets with unspecified depth)':'')]});
+  }));
+  add('Exercise records in selected period',personalRecordData(r).map(g=>[g.name,showKg(g.best.kg)+' · '+dateLabel(g.best.date)+(g.best.phase?' · P'+g.best.phase:'')+(g.best.depth?' · '+g.best.depth:'')+(g.best.flag?' · flagged set; highest non-flagged: '+(g.clear?showKg(g.clear.kg):'—'):'')]));
+  add('Weekly training volume',weeklyVolumeData(r).map(w=>[fmt(w.start)+' – '+fmt(w.end),formatVolume(w.volume)+' · '+w.sessions+' sessions']));
+  add('Symptom tags & intensity',symptoms.rows.map(g=>[g.tag,g.days+' of '+symptoms.entries+' daily entries'+(sideTags.includes(g.tag)?' · side tag':g.avg===null?' · intensity not recorded':' · average severity '+dec(g.avg)+'/5 ('+g.intensities.length+' ratings)')]));
+  add('Body map regions',[
+    ...regions.rows.map(g=>[g.label+' ('+g.side+')',g.days+' / '+regions.entries+' logged days · avg. marked intensity '+dec(g.avg)+'/5']),
+    ...regions.legacy.map(g=>[g.key+' (older map)',g.days+' / '+regions.entries+' logged days'])
+  ]);
+  add('Recovery associations', ['sleep','walking'].map(key=>{const rows=pairingData(r,key),corr=pearson(rows);return [key==='sleep'?'Sleep vs. back rating':'Walking vs. back rating',rows.length+' paired days · r '+(corr===null?'not calculated':corr.toFixed(2))]}));
+  add('Workout log & following two daily ratings',m.sessions.slice().reverse().map(s=>{
+    const ds=responseDays(s).map(d=>d.future?'pending':(d.rating===null?'—':d.rating+'/5')+(d.flag?' flagged':'')+(d.offset&&d.sessions.length?' ('+d.sessions.length+' other workout'+(d.sessions.length===1?'':'s')+')':''));
+    const peak=Math.max(-1,...(s.sets||[]).map(x=>loggedLoad(x)??-1));
+    const info=[s.sets.length+' sets',peak>=0?'peak '+showKg(peak):'',s.rpe?'RPE '+s.rpe+'/10':'','D0 / D+1 / D+2: '+ds.join(' | '),withNotes&&typeof s.note==='string'&&s.note.trim()?'Note: '+s.note:''].filter(Boolean).join(' · ');
+    return [dateLabel(s.date)+' · '+workoutLabel(s),info];
+  }));
+  add('Daily journal',m.entries.slice().reverse().map(([d,e])=>{
+    const tags=selectedTags(e).map(t=>{const n=symptomSeverity(e,t);return t+(n===null?'':' '+n+'/5')}).join(', ');
+    const fields=[validPain(e)!==null?'Back rating '+validPain(e)+'/5':'Rating —',m.flags.has(d)?'Flagged day':'No flag recorded',numOrNull(e.weight)!==null?e.weight+' kg body weight':'',numOrNull(e.sleep)!==null?e.sleep+' h sleep':'',numOrNull(e.walking)!==null?e.walking+' min walk':'',tags?'Tags: '+tags:'',Object.keys(e.map||{}).length?Object.keys(e.map).length+' marked regions':'',withNotes&&typeof e.note==='string'&&e.note.trim()?'Note: '+e.note:''];
+    return [dateLabel(d),fields.filter(Boolean).join(' · ')];
+  }));
+  add('Reading this report',[
+    ['Tracking only','These are self-reported observations, not medical findings, treatment advice or exercise clearance.'],
+    ['Ratings','Daily back rating: 1 worst, 5 none. Symptom and map intensity: 1 mild, 5 severe. Missing values are not zero.'],
+    ['Aggravation','A flag from any workout or journal entry applies to the whole day. A type may share a flagged day with another type.'],
+    ['Response & recovery','D+1 and D+2 are next calendar days, not exact hours. Correlation uses paired days only (minimum 5 and non-constant values). Neither analysis attributes causes.'],
+    ['Volume & records','Volume = external load × recorded reps (both sides when recorded). Skipped sets do not count. Highest weights may include flagged sets; labels identify them. Starting totals with no individual records and reference-only workouts are not included.'],
+    ['Privacy',withNotes?'This report includes your notes. Review it before sharing.':'Personal notes omitted. All calculations and PDF creation run on this device.']
+  ]);
+  return {title:'Spine Journal · Progress report',subtitle:'Period: '+dateLabel(r.start)+' – '+dateLabel(r.end),profile:'Prepared for '+(state.profile.name||'User')+' · exported '+dateLabel(today()),sections};
+}
+function reportPreview(r){
+  const data=reportData(r,includeReportNotes);
+  return `<section class="card report-card"><div class="eyebrow">PDF report</div><h3 style="margin:6px 0">Share your progress</h3><p class="mini">A dated summary of workouts, aggravation, symptoms, recovery, training volume and daily ratings. Created locally on your device.</p><label class="report-check"><input type="checkbox" ${includeReportNotes?'checked':''} onchange="includeReportNotes=this.checked;renderAtScroll()">Include personal journal &amp; workout notes</label><button id="pdfExportBtn" class="btn wide" onclick="exportInsightPDF()">Export PDF</button><button class="btn ghost wide" style="margin-top:8px" onclick="printInsightReport()">Print / Save as PDF</button><p class="tiny" style="margin-top:10px">On iPhone, use the Share sheet to save the PDF to Files. Review sensitive information before sharing.</p><details class="report-preview" style="margin-top:16px"><summary class="iconbtn">Preview report ›</summary>${reportMarkup(data)}</details></section>`;
+}
+function reportMarkup(data){
+  return `<div class="report-content"><h1>${esc(data.title)}</h1><p>${esc(data.subtitle)}</p><p>${esc(data.profile)}</p>${data.sections.map(sec=>`<section class="report-section"><h2>${esc(sec.title)}</h2>${sec.rows.map(([label,value])=>`<div class="report-row"><b>${esc(label)}</b><span>${esc(value)}</span></div>`).join('')}</section>`).join('')}</div>`;
+}
+function printInsightReport(){
+  let host=document.getElementById('printReport');
+  if(!host){host=document.createElement('div');host.id='printReport';document.body.append(host)}
+  host.innerHTML=reportMarkup(reportData(insightRange(),includeReportNotes));
+  document.body.classList.add('report-printing');
+  const clear=()=>document.body.classList.remove('report-printing');
+  window.addEventListener('afterprint',clear,{once:true});
+  try{window.print()}catch(e){clear();toast('Print unavailable. Use Export PDF.')}finally{setTimeout(clear,60000)}
+}
+// Small offline PDF writer. Each A4 page is rendered at print resolution on a canvas
+// so names and Turkish/Unicode notes display correctly; native print is also available.
+function pdfFromJpegs(images,width,height){
+  const enc=new TextEncoder(),parts=[],offsets=[0];let pos=0;
+  const add=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);pos+=b.byteLength};
+  const obj=(n,chunk)=>{offsets[n]=pos;add(n+' 0 obj\n');for(const x of chunk)add(x);add('\nendobj\n')};
+  add('%PDF-1.4\n');add(new Uint8Array([37,226,227,207,211,10]));
+  obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+  const ids=images.map((_,i)=>3+i*3);
+  obj(2,['<< /Type /Pages /Kids ['+ids.map(n=>n+' 0 R').join(' ')+'] /Count '+images.length+' >>']);
+  images.forEach((jpeg,i)=>{
+    const page=ids[i],img=page+1,content=page+2,stream='q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+    obj(page,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+img+' 0 R >> >> /Contents '+content+' 0 R >>']);
+    obj(img,['<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.byteLength+' >>\nstream\n',jpeg,'\nendstream']);
+    obj(content,['<< /Length '+enc.encode(stream).byteLength+' >>\nstream\n',stream,'endstream']);
+  });
+  const xref=pos,size=2+images.length*3+1;
+  add('xref\n0 '+size+'\n0000000000 65535 f \n');
+  for(let n=1;n<size;n++)add(String(offsets[n]).padStart(10,'0')+' 00000 n \n');
+  add('trailer\n<< /Size '+size+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+function canvasLines(ctx,str,w){
+  const result=[];
+  for(const paragraph of String(str??'').split(/\r?\n/)){
+    const words=paragraph.split(/\s+/).filter(Boolean);let line='';
+    for(const word of words){
+      let candidate=line?line+' '+word:word;
+      if(ctx.measureText(candidate).width<=w){line=candidate;continue}
+      if(line){result.push(line);line=''}
+      if(ctx.measureText(word).width<=w){line=word;continue}
+      for(const ch of Array.from(word)){if(line&&ctx.measureText(line+ch).width>w){result.push(line);line=''}line+=ch}
+    }
+    result.push(line);
+  }
+  return result;
+}
+async function reportPDF(data){
+  const W=1240,H=1754,pad=84,right=W-pad,limit=H-100,canvas=document.createElement('canvas');
+  canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d',{alpha:false});
+  if(!ctx)throw new Error('PDF rendering unavailable');
+  const images=[];let y=0,number=0;
+  function font(size,weight='400'){ctx.font=weight+' '+size+'px -apple-system, BlinkMacSystemFont, Arial, sans-serif'}
+  function textLine(t,x,yy,c='#202b37'){ctx.fillStyle=c;ctx.fillText(t,x,yy)}
+  function begin(){
+    number++;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);ctx.textBaseline='top';
+    ctx.fillStyle='#225b50';ctx.fillRect(pad,65,50,8);
+    font(23,'700');textLine('SPINE JOURNAL',pad+69,52,'#225b50');
+    if(number===1){
+      font(43,'700');y=103;for(const line of canvasLines(ctx,data.title,right-pad)){textLine(line,pad,y);y+=52}
+      font(25);for(const val of [data.subtitle,data.profile])for(const line of canvasLines(ctx,val,right-pad)){textLine(line,pad,y,'#64717a');y+=34}
+      y+=22;
+    }else{font(24);textLine(data.subtitle,pad,102,'#64717a');y=155}
+    ctx.strokeStyle='#dbe4df';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(right,y);ctx.stroke();y+=28;
+  }
+  async function flush(){
+    ctx.strokeStyle='#dbe4df';ctx.beginPath();ctx.moveTo(pad,H-75);ctx.lineTo(right,H-75);ctx.stroke();font(20);textLine('Personal tracking report · Page '+number,pad,H-60,'#64717a');
+    const b=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.91));
+    if(!b)throw new Error('Unable to encode report page');
+    images.push(new Uint8Array(await b.arrayBuffer()));
+  }
+  async function room(h){if(y+h<=limit)return;await flush();begin()}
+  async function paragraph(t,weight,size,color,indent=0){
+    font(size,weight);const lines=canvasLines(ctx,t,right-pad-indent),lh=Math.ceil(size*1.4);
+    for(const line of lines){await room(lh);font(size,weight);textLine(line,pad+indent,y,color);y+=lh}
+  }
+  begin();
+  for(const sec of data.sections){
+    await room(135);y+=12;await paragraph(sec.title,'700',32,'#225b50');y+=7;
+    for(const [label,val] of sec.rows){
+      await room(82);
+      if(label)await paragraph(label,'700',24,'#202b37');
+      await paragraph(val,'400',24,'#46535c',label?12:0);
+      y+=13;
+    }
+    y+=13;
+  }
+  await flush();return pdfFromJpegs(images,W,H);
+}
+async function exportInsightPDF(){
+  if(exportInsightPDF.busy)return;exportInsightPDF.busy=true;
+  const btn=$('#pdfExportBtn');if(btn){btn.disabled=true;btn.textContent='Preparing PDF…'}
+  try{
+    const r=insightRange(),data=reportData(r,includeReportNotes),blob=await reportPDF(data),name='Spine_Journal_'+r.start+'_to_'+r.end+'.pdf';
+    let shared=false;
+    if(typeof File==='function'&&navigator.canShare&&navigator.share){
+      const file=new File([blob],name,{type:'application/pdf'});
+      if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Spine Journal progress report'});shared=true}catch(e){if(e.name==='AbortError')return}}
+    }
+    if(!shared)download(name,blob,'application/pdf');
+  }catch(e){toast('Could not create PDF. Try Print / Save as PDF.');console.error(e)}
+  finally{exportInsightPDF.busy=false;const b=$('#pdfExportBtn');if(b){b.disabled=false;b.textContent='Export PDF'}}
+}
+function insights(){
+  const r=insightRange();let content='';
+  if(insightsTab==='overview')content=monthlyReview()+workoutResponse(r)+`<section class="card"><h3>Explore your records</h3><button class="exercise" onclick="setInsightsTab('workouts')"><span class="symbol">↗</span><span class="desc"><b>Training trends</b><p>Workout comparison, range of motion, volume and records</p></span>›</button><button class="exercise" onclick="setInsightsTab('symptoms')"><span class="symbol">♙</span><span class="desc"><b>Symptom trends</b><p>Body-map frequency, tags and intensity</p></span>›</button><button class="exercise" onclick="setInsightsTab('recovery')"><span class="symbol">☾</span><span class="desc"><b>Recovery trends</b><p>Walking, sleep and daily back ratings</p></span>›</button><button class="exercise" onclick="setInsightsTab('report')"><span class="symbol">↧</span><span class="desc"><b>PDF report</b><p>Export this period for your own review</p></span>›</button></section>`;
+  if(insightsTab==='workouts')content=workoutResponse(r)+workoutComparison(r)+`<div class="card"><h3>Range of motion</h3><div class="range-buttons" role="group" aria-label="ROM phase">${[['all','All phases'],['3','Phase 3'],['4','Phase 4']].map(([v,l])=>`<button type="button" aria-pressed="${romPhase===v}" class="${romPhase===v?'active':''}" onclick="romPhase='${v}';renderAtScroll()">${l}</button>`).join('')}</div><p class="tiny">Only sets with a recorded Half or Full depth are plotted.</p></div>`+romChart(r,'Squat')+romChart(r,'Hip hinge')+volumeCard(r)+recordsCard(r);
+  if(insightsTab==='symptoms')content=bodyFrequencyCard(r)+symptomIntensityCard(r);
+  if(insightsTab==='recovery')content=recoverySummary(r)+recoveryScatter(r,'sleep')+recoveryScatter(r,'walking')+recoveryTable(r);
+  if(insightsTab==='report')content=reportPreview(r);
+  return `${back('home')}${head('Insights','Patterns in your own logged data')}${insightControls(r)}${content}`;
+}
+
+render();
 </script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(()=>{});} </script></body></html>
